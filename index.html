@@ -1,0 +1,2688 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-phase="day">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>《两京：暮鼓》· 西市失货案可玩切片与盛唐图鉴</title>
+<style>
+  :root {
+    --bg: #f3ecdd;
+    --bg-elev: #fbf7ee;
+    --bg-soft: #e8dec8;
+    --ink: #221d18;
+    --ink-muted: #665b4e;
+    --ink-soft: #857867;
+    --border: rgba(58, 45, 31, 0.18);
+    --border-strong: rgba(58, 45, 31, 0.34);
+    --seal: #a83226;
+    --seal-soft: rgba(168, 50, 38, 0.11);
+    --celadon: #2e5b60;
+    --celadon-soft: rgba(46, 91, 96, 0.11);
+    --ochre: #b57b24;
+    --ochre-soft: rgba(181, 123, 36, 0.14);
+    --shadow: 0 12px 32px rgba(34, 24, 14, 0.08);
+    --paper-grain: radial-gradient(rgba(82, 62, 38, 0.045) 1px, transparent 0);
+    --accent-glow: rgba(181, 123, 36, 0.16);
+    --font-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "Kaiti SC", "FangSong", Georgia, serif;
+    --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  }
+
+  html[data-phase="dusk"] {
+    --bg: #2a201b;
+    --bg-elev: #352923;
+    --bg-soft: #43342c;
+    --ink: #f0e4d2;
+    --ink-muted: #cbb79d;
+    --ink-soft: #9f8a73;
+    --border: rgba(240, 228, 210, 0.16);
+    --border-strong: rgba(240, 228, 210, 0.3);
+    --seal: #d45242;
+    --seal-soft: rgba(212, 82, 66, 0.18);
+    --celadon: #6ba3a8;
+    --celadon-soft: rgba(107, 163, 168, 0.16);
+    --ochre: #e39a40;
+    --ochre-soft: rgba(227, 154, 64, 0.18);
+    --shadow: 0 14px 40px rgba(0, 0, 0, 0.38);
+    --paper-grain: radial-gradient(rgba(255, 220, 170, 0.035) 1px, transparent 0);
+    --accent-glow: rgba(227, 154, 64, 0.24);
+  }
+
+  html[data-phase="night"] {
+    --bg: #111620;
+    --bg-elev: #19202e;
+    --bg-soft: #222b3d;
+    --ink: #ece3d1;
+    --ink-muted: #b6b2a8;
+    --ink-soft: #858894;
+    --border: rgba(236, 227, 209, 0.14);
+    --border-strong: rgba(235, 154, 69, 0.34);
+    --seal: #d94d3f;
+    --seal-soft: rgba(217, 77, 63, 0.2);
+    --celadon: #69a7ad;
+    --celadon-soft: rgba(105, 167, 173, 0.16);
+    --ochre: #eb9a45;
+    --ochre-soft: rgba(235, 154, 69, 0.18);
+    --shadow: 0 16px 44px rgba(0, 0, 0, 0.52);
+    --paper-grain: radial-gradient(rgba(235, 175, 100, 0.03) 1px, transparent 0);
+    --accent-glow: rgba(235, 154, 69, 0.28);
+  }
+
+  html[data-phase="dawn"] {
+    --bg: #e9e4d8;
+    --bg-elev: #f7f4ec;
+    --bg-soft: #dad3c2;
+    --ink: #1e2326;
+    --ink-muted: #525d61;
+    --ink-soft: #758085;
+    --border: rgba(46, 91, 96, 0.18);
+    --border-strong: rgba(46, 91, 96, 0.35);
+    --seal: #a83226;
+    --seal-soft: rgba(168, 50, 38, 0.12);
+    --celadon: #2a5f66;
+    --celadon-soft: rgba(42, 95, 102, 0.13);
+    --ochre: #a8742a;
+    --ochre-soft: rgba(168, 116, 42, 0.14);
+    --shadow: 0 12px 32px rgba(30, 42, 46, 0.1);
+    --paper-grain: radial-gradient(rgba(46, 91, 96, 0.04) 1px, transparent 0);
+    --accent-glow: rgba(105, 167, 173, 0.2);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, var(--accent-glow), transparent 70%),
+      var(--paper-grain);
+    background-size: 100% 100%, 22px 22px;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    transition: background-color 0.9s ease, color 0.7s ease;
+    line-height: 1.65;
+  }
+
+  button {
+    font-family: inherit;
+    color: inherit;
+    cursor: pointer;
+    background: none;
+    border: none;
+  }
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 22px 64px;
+  }
+
+  /* Header */
+  header.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    border-bottom: 1px solid var(--border);
+    transition: background-color 0.8s ease, border-color 0.8s ease;
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .seal-stamp {
+    width: 34px;
+    height: 34px;
+    border-radius: 5px;
+    border: 2px solid var(--seal);
+    color: var(--seal);
+    background: var(--seal-soft);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 13px;
+    line-height: 1.05;
+    letter-spacing: 0.04em;
+    transform: rotate(-3deg);
+    flex-shrink: 0;
+    user-select: none;
+  }
+  .seal-lg {
+    width: 58px;
+    height: 58px;
+    font-size: 18px;
+    border-width: 2.5px;
+    transform: rotate(-6deg);
+  }
+  .brand-title {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.15;
+  }
+  .brand-sub {
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    letter-spacing: 0.06em;
+  }
+
+  nav.tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-soft);
+    padding: 4px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+  }
+  nav.tabs button {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    transition: all 0.25s ease;
+    white-space: nowrap;
+  }
+  nav.tabs button:hover {
+    color: var(--ink);
+  }
+  nav.tabs button.active {
+    background: var(--bg-elev);
+    color: var(--ink);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    font-weight: 600;
+  }
+
+  .top-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .phase-pill {
+    font-size: 12px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--ink-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-serif);
+    letter-spacing: 0.04em;
+  }
+  .phase-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ochre);
+    box-shadow: 0 0 8px var(--ochre);
+  }
+  .icon-btn {
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    font-size: 12px;
+    color: var(--ink-muted);
+    transition: all 0.2s ease;
+  }
+  .icon-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--ink);
+  }
+  .icon-btn.muted {
+    opacity: 0.58;
+  }
+
+  /* Views */
+  .view { display: none; padding-top: 26px; animation: fadeUp 0.45s ease; }
+  .view.active { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Cards & Surfaces */
+  .card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 26px;
+    transition: background-color 0.8s ease, border-color 0.6s ease, transform 0.25s ease;
+  }
+  .card-subtle {
+    background: color-mix(in srgb, var(--bg-elev) 70%, var(--bg-soft));
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+
+  /* Hero / Start Screen */
+  .hero {
+    text-align: center;
+    padding: 26px 16px 20px;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: var(--seal);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(30px, 5vw, 46px);
+    letter-spacing: 0.12em;
+    margin: 0 0 12px;
+    line-height: 1.2;
+  }
+  .hero p {
+    color: var(--ink-muted);
+    font-size: 15.5px;
+    margin: 0 auto 8px;
+    max-width: 620px;
+  }
+  .drum-bar {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+  }
+  .drum-chip {
+    font-size: 12.5px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .drum-chip:hover {
+    border-color: var(--seal);
+    color: var(--seal);
+    transform: translateY(-1px);
+  }
+
+  .char-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 26px;
+  }
+  @media (max-width: 760px) {
+    .char-grid { grid-template-columns: 1fr; }
+  }
+  .char-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    cursor: pointer;
+    gap: 12px;
+    text-align: left;
+    border: 1.5px solid var(--border);
+    background: var(--bg-elev);
+    border-radius: 16px;
+    padding: 26px;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    overflow: hidden;
+  }
+  .char-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--seal), var(--ochre));
+    opacity: 0.72;
+  }
+  .char-card.kang::before {
+    background: linear-gradient(90deg, var(--celadon), var(--ochre));
+  }
+  .char-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--seal);
+    box-shadow: 0 18px 40px rgba(34, 24, 14, 0.14);
+  }
+  .char-card.kang:hover { border-color: var(--celadon); }
+  .char-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .char-name {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+  .char-role {
+    font-size: 12.5px;
+    padding: 4px 11px;
+    border-radius: 6px;
+    background: var(--seal-soft);
+    color: var(--seal);
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .char-card.kang .char-role {
+    background: var(--celadon-soft);
+    color: var(--celadon);
+  }
+  .char-soul {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    color: var(--ink);
+    border-left: 3px solid var(--ochre);
+    padding-left: 12px;
+    margin: 2px 0;
+  }
+  .char-desc {
+    font-size: 13.8px;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+  .trait-row {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2px;
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    line-height: 1.4;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--ink-muted);
+  }
+  .tag.seal { border-color: color-mix(in srgb, var(--seal) 40%, transparent); background: var(--seal-soft); color: var(--seal); }
+  .tag.celadon { border-color: color-mix(in srgb, var(--celadon) 40%, transparent); background: var(--celadon-soft); color: var(--celadon); }
+  .tag.ochre { border-color: color-mix(in srgb, var(--ochre) 45%, transparent); background: var(--ochre-soft); color: var(--ochre); }
+  .char-cta {
+    margin-top: auto;
+    padding-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--seal);
+  }
+  .char-card.kang .char-cta { color: var(--celadon); }
+
+  /* Active Game Layout */
+  .status-strip {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 16px;
+    align-items: center;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  @media (max-width: 860px) {
+    .status-strip { grid-template-columns: 1fr; }
+  }
+  .actor-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-right: 12px;
+    border-right: 1px solid var(--border);
+  }
+  @media (max-width: 860px) {
+    .actor-badge { border-right: none; border-bottom: 1px solid var(--border); padding-bottom: 10px; padding-right: 0; }
+  }
+  .actor-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 18px;
+    background: var(--seal-soft);
+    color: var(--seal);
+    border: 1px solid color-mix(in srgb, var(--seal) 35%, transparent);
+  }
+  .actor-avatar.kang {
+    background: var(--celadon-soft);
+    color: var(--celadon);
+    border-color: color-mix(in srgb, var(--celadon) 35%, transparent);
+  }
+  .actor-meta strong { font-family: var(--font-serif); font-size: 15px; display: block; line-height: 1.2; }
+  .actor-meta span { font-size: 11.5px; color: var(--ink-soft); }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 560px) {
+    .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .metric {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .metric-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+  .metric-top b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .bar {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--bg-soft);
+    overflow: hidden;
+  }
+  .bar > i {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.4s ease;
+  }
+
+  .inv-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 18px;
+    align-items: center;
+  }
+  .inv-label {
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    margin-right: 4px;
+    letter-spacing: 0.06em;
+  }
+
+  /* Timeline stepper */
+  .act-stepper {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 16px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+  .act-step {
+    flex: 1;
+    min-width: 108px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: color-mix(in srgb, var(--bg-elev) 60%, transparent);
+    font-size: 12px;
+    color: var(--ink-soft);
+    transition: all 0.3s ease;
+    text-align: center;
+  }
+  .act-step b {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .act-step.done {
+    background: var(--celadon-soft);
+    border-color: color-mix(in srgb, var(--celadon) 35%, transparent);
+    color: var(--celadon);
+  }
+  .act-step.current {
+    background: var(--bg-elev);
+    border-color: var(--ochre);
+    color: var(--ink);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  }
+
+  /* Scene Card */
+  .scene-card {
+    position: relative;
+    background: var(--bg-elev);
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    padding: 30px 32px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  @media (max-width: 640px) {
+    .scene-card { padding: 20px; }
+  }
+  .scene-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+  }
+  .scene-time {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--ochre);
+    font-weight: 700;
+    font-family: var(--font-serif);
+  }
+  .scene-title {
+    font-family: var(--font-serif);
+    font-size: clamp(22px, 3vw, 29px);
+    letter-spacing: 0.06em;
+    margin: 4px 0 0;
+  }
+  .sound-cue {
+    font-size: 12px;
+    color: var(--ink-muted);
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-family: var(--font-serif);
+  }
+  .prose {
+    font-family: var(--font-serif);
+    font-size: 16.5px;
+    line-height: 1.9;
+    color: var(--ink);
+    max-width: 78ch;
+  }
+  .prose p { margin: 0 0 14px; }
+  .prose blockquote {
+    margin: 16px 0;
+    padding: 12px 18px;
+    border-left: 3px solid var(--seal);
+    background: var(--seal-soft);
+    border-radius: 0 10px 10px 0;
+    font-size: 15.5px;
+    color: var(--ink);
+  }
+  .prose .poem {
+    margin: 16px 0;
+    padding: 14px 20px;
+    border: 1px dashed var(--border-strong);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--ochre-soft) 45%, transparent);
+    text-align: center;
+    letter-spacing: 0.1em;
+    font-size: 15.5px;
+  }
+  .feedback-banner {
+    margin: 16px 0 18px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid color-mix(in srgb, var(--ochre) 40%, transparent);
+    background: var(--ochre-soft);
+    font-size: 13.5px;
+    color: var(--ink);
+    animation: fadeUp 0.35s ease;
+  }
+  .feedback-banner b { color: var(--ochre); font-family: var(--font-serif); }
+
+  /* Choices */
+  .choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 13px;
+    margin-top: 22px;
+  }
+  .choice-btn {
+    width: 100%;
+    text-align: left;
+    padding: 16px 18px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: color-mix(in srgb, var(--bg-soft) 45%, var(--bg-elev));
+    transition: all 0.22s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    position: relative;
+  }
+  .choice-btn:hover:not(:disabled) {
+    border-color: var(--ochre);
+    background: var(--bg-elev);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+  }
+  .choice-btn.special {
+    border-color: color-mix(in srgb, var(--celadon) 55%, transparent);
+    background: var(--celadon-soft);
+  }
+  .choice-btn.danger {
+    border-color: color-mix(in srgb, var(--seal) 55%, transparent);
+    background: var(--seal-soft);
+  }
+  .choice-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .choice-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .choice-title {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 15.5px;
+    letter-spacing: 0.03em;
+  }
+  .choice-badge {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+  .choice-desc {
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+  }
+  .choice-effect {
+    font-size: 11.5px;
+    color: var(--ochre);
+    margin-top: 2px;
+  }
+
+  /* Dusk countdown bar */
+  .countdown-box {
+    margin: 18px 0;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--seal) 40%, transparent);
+    background: var(--seal-soft);
+  }
+  .countdown-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-serif);
+    font-size: 13.5px;
+    margin-bottom: 8px;
+  }
+  .countdown-track {
+    height: 8px;
+    background: rgba(0,0,0,0.22);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .countdown-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--ochre), var(--seal));
+    transition: width 0.25s linear;
+  }
+
+  /* Boss Duel Arena */
+  .duel-arena {
+    margin-top: 18px;
+    border: 1.5px solid color-mix(in srgb, var(--seal) 42%, transparent);
+    border-radius: 14px;
+    background:
+      radial-gradient(circle at 50% 42%, rgba(217, 77, 63, 0.16), transparent 65%),
+      rgba(10, 13, 19, 0.72);
+    padding: 22px;
+    color: #f0e4d2;
+  }
+  .duel-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .duel-pips {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: #d6c5ab;
+  }
+  .pip {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1.5px solid #e39a40;
+    background: rgba(227, 154, 64, 0.15);
+    transition: all 0.25s ease;
+  }
+  .pip.broken {
+    background: #d94d3f;
+    border-color: #d94d3f;
+    box-shadow: 0 0 10px #d94d3f;
+  }
+  .pip.hp {
+    border-color: #69a7ad;
+    background: #69a7ad;
+  }
+  .pip.hp.lost {
+    background: transparent;
+    opacity: 0.35;
+  }
+  .duel-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 220px;
+    border-radius: 12px;
+    background: rgba(0,0,0,0.28);
+    border: 1px solid rgba(236, 227, 209, 0.12);
+    overflow: hidden;
+  }
+  .duel-stage.flash-hit {
+    animation: parryFlash 0.45s ease;
+  }
+  .duel-stage.flash-miss {
+    animation: missShake 0.4s ease;
+  }
+  @keyframes parryFlash {
+    0% { background: rgba(255, 225, 160, 0.52); }
+    100% { background: rgba(0,0,0,0.28); }
+  }
+  @keyframes missShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); background: rgba(217, 77, 63, 0.35); }
+    75% { transform: translateX(8px); }
+  }
+  .duel-telegraph {
+    position: absolute;
+    bottom: 14px;
+    font-family: var(--font-serif);
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    color: #f3d2a2;
+    text-align: center;
+    padding: 0 14px;
+  }
+  .duel-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .btn-primary {
+    padding: 11px 22px;
+    border-radius: 10px;
+    background: var(--seal);
+    color: #fff6ea;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    box-shadow: 0 6px 18px rgba(168, 50, 38, 0.32);
+    transition: all 0.2s ease;
+  }
+  .btn-primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+  }
+  .btn-primary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .btn-secondary {
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elev);
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+  }
+  .duel-arena .btn-secondary {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(240, 228, 210, 0.32);
+    color: #f0e4d2;
+  }
+  .btn-secondary:hover:not(:disabled) {
+    border-color: var(--ochre);
+    color: var(--ochre);
+  }
+  .btn-secondary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* Ending Scroll */
+  .ending-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 20px 24px;
+    border-radius: 14px;
+    border: 1.5px solid var(--border-strong);
+    background: linear-gradient(135deg, var(--bg-soft), var(--bg-elev));
+    margin-bottom: 18px;
+  }
+  .ending-title {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin: 4px 0;
+  }
+  .log-list {
+    margin: 14px 0 0;
+    padding-left: 18px;
+    color: var(--ink-muted);
+    font-size: 13.5px;
+  }
+  .log-list li { margin-bottom: 6px; }
+
+  /* Atlas & Timeline View */
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 26px 0 12px;
+  }
+  .section-head h2 {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    letter-spacing: 0.08em;
+    margin: 0;
+  }
+  .section-head span {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+
+  .map-layout {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 18px;
+    align-items: stretch;
+  }
+  @media (max-width: 860px) {
+    .map-layout { grid-template-columns: 1fr; }
+  }
+  .svg-frame {
+    background:
+      linear-gradient(180deg, rgba(46, 91, 96, 0.08), rgba(181, 123, 36, 0.07)),
+      var(--bg-elev);
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    padding: 12px;
+    box-shadow: var(--shadow);
+  }
+  .map-node { cursor: pointer; transition: transform 0.2s ease; }
+  .map-node:hover circle.pin { r: 10; }
+  .map-node.selected circle.pin {
+    fill: var(--seal);
+    stroke: var(--bg-elev);
+    stroke-width: 3;
+  }
+
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .tl-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--celadon);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .tl-card.main { border-top-color: var(--seal); }
+  .tl-card.future { border-top-color: var(--ochre); border-style: dashed; }
+  .tl-date { font-size: 11.5px; color: var(--ochre); font-weight: 700; letter-spacing: 0.06em; }
+  .tl-title { font-family: var(--font-serif); font-size: 17px; font-weight: 700; }
+  .tl-body { font-size: 13px; color: var(--ink-muted); margin: 0; }
+
+  .ballad-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .ballad-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    position: relative;
+  }
+  .ballad-card::after {
+    content: "歌";
+    position: absolute;
+    right: 14px;
+    top: 10px;
+    font-family: var(--font-serif);
+    font-size: 36px;
+    color: var(--ochre);
+    opacity: 0.14;
+    pointer-events: none;
+  }
+  .ballad-verse {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    line-height: 1.85;
+    margin: 8px 0 10px;
+    white-space: pre-line;
+  }
+  .ballad-meta { font-size: 12px; color: var(--ink-soft); }
+
+  .roster-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+  }
+  .roster-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .roster-card h4 {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    margin: 0 0 2px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .roster-card p { font-size: 12.8px; color: var(--ink-muted); margin: 6px 0 0; }
+
+  /* Audit Table */
+  .audit-table-wrap {
+    overflow-x: auto;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  th, td {
+    text-align: left;
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    font-family: var(--font-serif);
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    background: color-mix(in srgb, var(--bg-soft) 65%, var(--bg-elev));
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+
+  .note-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .note-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-left: 3.5px solid var(--ochre);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .note-card h4 { font-family: var(--font-serif); margin: 0 0 6px; font-size: 15.5px; }
+  .note-card p { margin: 0; font-size: 13px; color: var(--ink-muted); }
+
+  footer.foot {
+    margin-top: 46px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="seal-stamp" aria-hidden="true">暮鼓</div>
+      <div>
+        <div class="brand-title">两京：暮鼓</div>
+        <div class="brand-sub">天宝十三载—十五载 · 垂直切片原型与盛唐图鉴</div>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button class="active" data-tab="play" role="tab">试玩切片 · 西市失货案</button>
+      <button data-tab="atlas" role="tab">两京一关 · 时序图鉴</button>
+      <button data-tab="audit" role="tab">史实边界 · 校勘手札</button>
+    </nav>
+
+    <div class="top-controls">
+      <div class="phase-pill" id="phasePill"><i class="phase-dot"></i><span id="phaseLabel">辰巳 · 白昼</span></div>
+      <button class="icon-btn" id="audioToggle" title="切换 Web Audio 合成声景">声景：开</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ================= VIEW 1: PLAYABLE VERTICAL SLICE ================= -->
+  <section id="view-play" class="view active">
+    <div id="playRoot"></div>
+  </section>
+
+  <!-- ================= VIEW 2: ATLAS & TIMELINE ================= -->
+  <section id="view-atlas" class="view">
+    <div class="section-head">
+      <h2>两京一关 · 空间与叙事舆图</h2>
+      <span>点击图上节点，查看对应章节、史实锚点与机制设计</span>
+    </div>
+
+    <div class="map-layout">
+      <div class="svg-frame">
+        <svg id="tangMap" viewBox="0 0 760 360" width="100%" height="auto" role="img" aria-label="两京一关示意舆图">
+          <defs>
+            <linearGradient id="riverGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#4e8991" stop-opacity="0.65"/>
+              <stop offset="100%" stop-color="#2e5b60" stop-opacity="0.85"/>
+            </linearGradient>
+            <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="3" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <!-- Background terrain contours -->
+          <path d="M 0 280 Q 160 220 300 250 T 520 220 T 760 255 L 760 360 L 0 360 Z" fill="rgba(181,123,36,0.09)"/>
+          <path d="M 280 250 L 340 165 L 405 245 Z" fill="rgba(58,45,31,0.09)"/>
+          <path d="M 335 242 L 385 182 L 430 242 Z" fill="rgba(58,45,31,0.07)"/>
+          <text x="360" y="154" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.45" font-family="serif">秦岭 · 关塞险隘</text>
+
+          <!-- Wei / Yellow / Luo River -->
+          <path d="M 10 112 C 130 118, 220 112, 345 110 C 420 108, 465 130, 520 142 C 595 156, 675 152, 750 142"
+                fill="none" stroke="url(#riverGrad)" stroke-width="6" stroke-linecap="round"/>
+          <path d="M 595 215 Q 655 198 730 185" fill="none" stroke="url(#riverGrad)" stroke-width="3.5" stroke-dasharray="4 3"/>
+          <text x="200" y="102" font-size="11" fill="#2e5b60" opacity="0.85" font-family="serif">渭水 · 广运潭</text>
+          <text x="488" y="128" font-size="11" fill="#2e5b60" opacity="0.85" font-family="serif">三门峡</text>
+          <text x="676" y="212" font-size="11" fill="#2e5b60" opacity="0.85" font-family="serif">洛水</text>
+
+          <!-- Post Road -->
+          <path d="M 165 205 L 250 198 L 368 188 L 486 196 L 635 206"
+                fill="none" stroke="#a83226" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.72"/>
+
+          <!-- Chang'an Grid Box -->
+          <g opacity="0.8">
+            <rect x="48" y="142" width="176" height="122" rx="6" fill="rgba(168,50,38,0.06)" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/>
+            <line x1="92" y1="142" x2="92" y2="264" stroke="currentColor" stroke-opacity="0.16"/>
+            <line x1="136" y1="142" x2="136" y2="264" stroke="currentColor" stroke-opacity="0.22"/>
+            <line x1="180" y1="142" x2="180" y2="264" stroke="currentColor" stroke-opacity="0.16"/>
+            <line x1="48" y1="182" x2="224" y2="182" stroke="currentColor" stroke-opacity="0.16"/>
+            <line x1="48" y1="224" x2="224" y2="224" stroke="currentColor" stroke-opacity="0.16"/>
+            <!-- Yong'an Canal near West Market -->
+            <line x1="88" y1="142" x2="88" y2="264" stroke="#4e8991" stroke-width="2" opacity="0.65"/>
+            <text x="136" y="133" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor" font-family="serif" letter-spacing="2">西京 · 长安</text>
+            <text x="136" y="280" text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.6" font-family="serif">第一幕（天宝十三载春—十四载正月）</text>
+          </g>
+
+          <!-- Luoyang Box -->
+          <g opacity="0.85">
+            <rect x="576" y="158" width="144" height="98" rx="6" fill="rgba(46,91,96,0.07)" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/>
+            <line x1="624" y1="158" x2="624" y2="256" stroke="currentColor" stroke-opacity="0.16"/>
+            <line x1="672" y1="158" x2="672" y2="256" stroke="currentColor" stroke-opacity="0.16"/>
+            <line x1="576" y1="205" x2="720" y2="205" stroke="currentColor" stroke-opacity="0.18"/>
+            <text x="648" y="149" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor" font-family="serif" letter-spacing="2">东京 · 洛阳</text>
+            <text x="648" y="274" text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.6" font-family="serif">第二幕（天宝十四载春—冬）</text>
+          </g>
+
+          <!-- Interactive Nodes -->
+          <g class="map-node selected" data-node="xishi">
+            <circle class="pin" cx="80" cy="196" r="8" fill="#b57b24" stroke="#fbf7ee" stroke-width="2" filter="url(#softGlow)"/>
+            <text x="72" y="218" font-size="10.5" fill="currentColor" font-family="serif" text-anchor="middle">西市/醴泉</text>
+          </g>
+          <g class="map-node" data-node="yongxing">
+            <circle class="pin" cx="176" cy="176" r="7" fill="#b57b24" stroke="#fbf7ee" stroke-width="2"/>
+            <text x="190" y="166" font-size="10" fill="currentColor" font-family="serif" text-anchor="middle">永兴坊</text>
+          </g>
+          <g class="map-node" data-node="pingkang">
+            <circle class="pin" cx="164" cy="212" r="7" fill="#b57b24" stroke="#fbf7ee" stroke-width="2"/>
+            <text x="164" y="232" font-size="10" fill="currentColor" font-family="serif" text-anchor="middle">平康坊</text>
+          </g>
+          <g class="map-node" data-node="dayanta">
+            <circle class="pin" cx="198" cy="248" r="7" fill="#2e5b60" stroke="#fbf7ee" stroke-width="2"/>
+            <text x="198" y="240" font-size="10" fill="currentColor" font-family="serif" text-anchor="end">大雁塔</text>
+          </g>
+          <g class="map-node" data-node="tongguan">
+            <circle class="pin" cx="368" cy="188" r="9" fill="#a83226" stroke="#fbf7ee" stroke-width="2"/>
+            <text x="368" y="213" font-size="12" font-weight="bold" fill="currentColor" font-family="serif" text-anchor="middle">潼关</text>
+          </g>
+          <g class="map-node" data-node="shanzhou">
+            <circle class="pin" cx="486" cy="196" r="8" fill="#2e5b60" stroke="#fbf7ee" stroke-width="2"/>
+            <text x="486" y="219" font-size="11.5" fill="currentColor" font-family="serif" text-anchor="middle">陕州码头</text>
+          </g>
+          <g class="map-node" data-node="hanjiacang">
+            <circle class="pin" cx="622" cy="180" r="8" fill="#a83226" stroke="#fbf7ee" stroke-width="2"/>
+            <text x="615" y="170" font-size="10.5" fill="currentColor" font-family="serif" text-anchor="middle">含嘉仓</text>
+          </g>
+          <g class="map-node" data-node="qianyuan">
+            <circle class="pin" cx="676" cy="222" r="8" fill="#2e5b60" stroke="#fbf7ee" stroke-width="2"/>
+            <text x="676" y="242" font-size="10.5" fill="currentColor" font-family="serif" text-anchor="middle">乾元殿/遗址</text>
+          </g>
+
+          <!-- Legend -->
+          <g transform="translate(24, 314)" font-size="10.5" fill="currentColor" opacity="0.72" font-family="serif">
+            <circle cx="8" cy="6" r="5" fill="#b57b24"/><text x="19" y="10">长安已写成章节</text>
+            <circle cx="122" cy="6" r="5" fill="#a83226"/><text x="133" y="10">军械与关津枢要</text>
+            <circle cx="242" cy="6" r="5" fill="#2e5b60"/><text x="253" y="10">东都/终章规划地标</text>
+            <line x1="376" y1="6" x2="404" y2="6" stroke="#a83226" stroke-width="2" stroke-dasharray="5 4"/>
+            <text x="412" y="10">两京驿道（东去与756春西返线）</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="card" id="mapInspector" style="display:flex;flex-direction:column;gap:10px;">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2>三幕叙事时间轴（前传 → 天宝十三载 → 十五载尾声）</h2>
+      <span>对照《小说集索引》与概念设计主页 v2.2</span>
+    </div>
+    <div class="timeline" id="timelineGrid"></div>
+
+    <div class="section-head">
+      <h2>《两京风物手札》· 五篇共享民间歌谣母题</h2>
+      <span>原文摘自文件夹内五篇正篇小说</span>
+    </div>
+    <div class="ballad-grid" id="balladGrid"></div>
+
+    <div class="section-head">
+      <h2>核心群像档案</h2>
+      <span>不消费顶级历史名人，聚焦盛世华表下的底层人</span>
+    </div>
+    <div class="roster-grid" id="rosterGrid"></div>
+  </section>
+
+  <!-- ================= VIEW 3: AUDIT & NOTES ================= -->
+  <section id="view-audit" class="view">
+    <div class="section-head">
+      <h2>史实底座与玩法演绎边界速查</h2>
+      <span>来自《01-概念设计主页.md》与《02-史实核对报告.md》</span>
+    </div>
+    <div class="audit-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%;">设定项</th>
+            <th style="width:14%;">当前状态</th>
+            <th style="width:36%;">史实底座 / 依据</th>
+            <th style="width:32%;">游戏演绎与收口边界</th>
+          </tr>
+        </thead>
+        <tbody id="auditBody"></tbody>
+      </table>
+    </div>
+
+    <div class="section-head" style="margin-top:28px;">
+      <h2>概念冻结与版本演进（v1.0 → v2.2）</h2>
+      <span>从史实纠偏、去《长安十二时辰》化到原型收敛</span>
+    </div>
+    <div class="note-grid">
+      <div class="note-card">
+        <h4>v1.0 → v2.0｜史实纠偏与原创去重</h4>
+        <p>街鼓修正为晨鼓三千×暮鼓八百；西市午时开市与散市钲；删去靖安司/望楼灯语/不良井；明堂改乾元殿、祆祠移至醴泉坊；替换府兵/猛火油/藤牌/朴刀/火折子等错置术语。</p>
+      </div>
+      <div class="note-card">
+        <h4>v2.0 → v2.1｜原型收敛与边界明牌</h4>
+        <p>收敛为三日案件中的关键单日垂直切片；拆清外室陌刀校尉 Boss 战与内室西市署丞抉择；成型伏远弩六张＋明光铠三领严格对应唐律绞刑线；确立确定性状态机先行。</p>
+      </div>
+      <div class="note-card">
+        <h4>v2.1 → v2.2｜高精度收口与概念冻结</h4>
+        <p>修正过所勘验范围为关津及守捉；拆分公验验身与跨司协查权限；依《新唐书·车服志》区分随身鱼符与宫门符契；补全 754 长安秋霖 × 755 洛阳灾后修缮与 756 个人西返动线。</p>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:28px;">
+      <h2>关于本页面的设计说明</h2>
+      <span>概念冻结 → 灰盒可玩验证的一次快速试做</span>
+    </div>
+    <div class="card-subtle" style="font-size:13.5px; color:var(--ink-muted);">
+      本页面为<strong>零外部依赖单文件 HTML</strong>（可直接本地打开或通过 GitHub Pages 在线体验）。左侧「试玩切片」完整模拟了设计案第七节收敛的 <strong>西市失货案单日闭环</strong>：双主角差异化证据获取、昼夜强关联布防、暮鼓八百声撤离压缩、四变量确定性状态机（警戒 / 暴露 / 风评 / 官府压力）、陌刀校尉节奏弹反博弈、内室双路线抉择及次日晨鼓三千声结算。
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>《两京：暮鼓》互动原型与盛唐图鉴 · Two Capitals: Evening Drum · 独立原创历史游戏概念档案</span>
+    <span>快捷键：弹反博弈时可按 <kbd>Space</kbd> 卸刀 · 随时可切换声景</span>
+  </footer>
+</main>
+
+<script>
+(() => {
+  /* =========================================================
+     1. WEB AUDIO SYNTHESIS — TANG DRUMS, GONG & BLADE CLASH
+  ========================================================= */
+  class TangAudio {
+    constructor() {
+      this.ctx = null;
+      this.enabled = true;
+    }
+    ensure() {
+      if (!this.enabled) return null;
+      if (!this.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        this.ctx = new AC();
+      }
+      if (this.ctx.state === "suspended") this.ctx.resume();
+      return this.ctx;
+    }
+    drum(pitch = 92, vol = 0.45, dur = 0.9) {
+      const ctx = this.ensure();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(pitch * 1.45, now);
+      osc.frequency.exponentialRampToValueAtTime(pitch * 0.62, now + 0.18);
+      osc.frequency.exponentialRampToValueAtTime(pitch * 0.48, now + dur);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(vol, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+
+      // Subtle skin thump noise
+      const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.12), ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < data.length; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.025));
+      }
+      const noise = ctx.createBufferSource();
+      noise.buffer = buf;
+      const filter = ctx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.value = 420;
+      const ng = ctx.createGain();
+      ng.gain.value = vol * 0.45;
+
+      osc.connect(gain).connect(ctx.destination);
+      noise.connect(filter).connect(ng).connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.05);
+      noise.start(now);
+    }
+    zheng() { // 散市钲 — clear metallic chime
+      const ctx = this.ensure();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [615, 922, 1480].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * 0.992, now + 1.2);
+        const amp = idx === 0 ? 0.22 : idx === 1 ? 0.09 : 0.05;
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(amp, now + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.0005, now + (idx === 0 ? 1.35 : 0.8));
+        osc.connect(g).connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 1.4);
+      });
+    }
+    parry() { // 唐横刀卸力弹反
+      const ctx = this.ensure();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [1320, 2180, 3440].forEach((f, i) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = "square";
+        osc.frequency.setValueAtTime(f, now);
+        osc.frequency.exponentialRampToValueAtTime(f * 0.82, now + 0.32);
+        const filter = ctx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.value = f;
+        filter.Q.value = 6;
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.14 / (i + 1), now + 0.006);
+        g.gain.exponentialRampToValueAtTime(0.0005, now + 0.38);
+        osc.connect(filter).connect(g).connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.42);
+      });
+    }
+    hit() {
+      this.drum(68, 0.55, 0.32);
+    }
+    alarmPattern() { // 三急两缓，连击七声（私约急警鼓号）
+      const offsets = [0, 170, 340, 620, 960, 1280, 1490];
+      offsets.forEach((ms, i) => {
+        setTimeout(() => this.drum(i < 3 ? 118 : 96, i < 3 ? 0.38 : 0.45, 0.48), ms);
+      });
+    }
+    openingDrum() { // 开市鼓三声示意
+      [0, 380, 760].forEach(ms => setTimeout(() => this.drum(105, 0.34, 0.65), ms));
+    }
+    duskDrum() { // 暮鼓沉响
+      [0, 680].forEach((ms, i) => setTimeout(() => this.drum(74, i === 0 ? 0.55 : 0.42, 1.3), ms));
+    }
+    dawnDrum() { // 晨鼓由疏及密
+      [0, 520, 880, 1140, 1340].forEach((ms, i) => setTimeout(() => this.drum(86 + i * 3, 0.34 + i * 0.03, 0.85), ms));
+    }
+  }
+  const sfx = new TangAudio();
+
+  /* =========================================================
+     2. TAB NAVIGATION & PHASE THEME
+  ========================================================= */
+  const PHASE_TEXT = {
+    day: "辰巳 / 午市 · 白昼",
+    dusk: "酉时末 · 暮鼓八百声",
+    night: "戌时 · 坊外宵禁",
+    dawn: "五更二点 · 晨鼓三千声"
+  };
+  function setPhase(phase, label) {
+    document.documentElement.setAttribute("data-phase", phase);
+    document.getElementById("phaseLabel").textContent = label || PHASE_TEXT[phase] || phase;
+  }
+
+  document.querySelectorAll("nav.tabs button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("nav.tabs button").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("view-" + btn.dataset.tab).classList.add("active");
+      if (btn.dataset.tab !== "play") {
+        // Keep aesthetic readable in Atlas/Audit unless player wants night; stay gentle day if idle
+      }
+    });
+  });
+
+  const audioBtn = document.getElementById("audioToggle");
+  audioBtn.addEventListener("click", () => {
+    sfx.enabled = !sfx.enabled;
+    audioBtn.textContent = sfx.enabled ? "声景：开" : "声景：关";
+    audioBtn.classList.toggle("muted", !sfx.enabled);
+    if (sfx.enabled) sfx.zheng();
+  });
+
+  /* =========================================================
+     3. PLAYABLE VERTICAL SLICE — 《西市失货案》
+  ========================================================= */
+  const CHARS = {
+    pei: {
+      id: "pei",
+      name: "裴凛",
+      short: "裴",
+      role: "河西游奕 · 长安县不良",
+      soul: "“信刀、信袍泽、恨边血换不来体面。”",
+      desc: "眉骨一道旧疤自鬓角斜劈至眉梢。退伍边军侦察兵，无门第靠山，在长安县衙讨了个低人一等的不良差事。擅长唐横刀卸力弹反、军械鉴识与飞索越墙。",
+      tags: ["弹反窗口更宽", "可识弩匣油痕", "铁钩软索 / 石灰粉"],
+      startStats: { alert: 18, exposure: 16, rep: 42, pressure: 25 },
+      startItems: ["唐横刀", "铁钩软索", "石灰花椒粉囊"]
+    },
+    kang: {
+      id: "kang",
+      name: "康延",
+      short: "康",
+      role: "胡汉混血 · 萨宝府史",
+      soul: "“身段极软、骨头极硬、离了朱印活不下去。”",
+      desc: "布政坊胡祆祠流外府史，通汉语、粟特语与突厥语。鞋底常年藏着父亲留下的两枚萨珊银币。擅长公验查档、直译暗语、急病夜行文牒与鼓号误导。",
+      tags: ["直听粟特语暗语", "协查关牒摹录", "急病文牒 / 鼓号误导"],
+      startStats: { alert: 10, exposure: 12, rep: 58, pressure: 18 },
+      startItems: ["公验", "协查关牒", "两枚萨珊银币（父遗）"]
+    }
+  };
+
+  let state = null;
+  let countdownTimer = null;
+  let duelLoop = null;
+  let duelKeyHandler = null;
+
+  function stopTimers() {
+    if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+    if (duelLoop) { cancelAnimationFrame(duelLoop); duelLoop = null; }
+    if (duelKeyHandler) { document.removeEventListener("keydown", duelKeyHandler); duelKeyHandler = null; }
+  }
+
+  function resetGame() {
+    stopTimers();
+    state = null;
+    setPhase("day", "待启 · 天宝十三载春");
+    renderIntro();
+  }
+
+  function startGame(charId) {
+    stopTimers();
+    const c = CHARS[charId];
+    state = {
+      char: charId,
+      stage: "act1",
+      stats: { ...c.startStats },
+      items: [...c.startItems],
+      flags: {},
+      lawScore: 0,    // 正为循法，负为暗刃
+      lastNote: "",
+      log: [`以【${c.name}】视角接下长安县尉密令：三日内查清安摩诃商队失货案。`],
+      duskLeft: 100
+    };
+    setPhase("day", "辰巳 · 开市前");
+    sfx.drum(96, 0.36, 0.85);
+    renderStage();
+  }
+
+  function clamp(v) { return Math.max(0, Math.min(100, Math.round(v))); }
+  function applyEffects(eff = {}) {
+    Object.entries(eff).forEach(([k, delta]) => {
+      if (k in state.stats) state.stats[k] = clamp(state.stats[k] + delta);
+    });
+  }
+  function addItem(name) {
+    if (!state.items.includes(name)) state.items.push(name);
+  }
+  function removeItem(name) {
+    state.items = state.items.filter(x => x !== name);
+  }
+  function alertWord(v) { return v < 30 ? "平靖" : v < 60 ? "戒备" : v < 82 ? "严查" : "全坊封锁"; }
+  function repWord(v) { return v < 30 ? "疑惧" : v < 55 ? "观望" : v < 78 ? "暗赞" : "夜魅传说"; }
+
+  function renderIntro() {
+    const root = document.getElementById("playRoot");
+    root.innerHTML = `
+      <div class="hero">
+        <div class="hero-kicker"><span>◆</span> 天宝十三载春 · 长安西市 <span>◆</span></div>
+        <h1>西市失货案</h1>
+        <p>一支安西入京的粟特商队在西市遭人暗算，首领安摩诃被执送长安县狱。离日午开市还有半个时辰——选定你的视角，在白昼踩点、午市取证、暮鼓落锁后夜入醴泉坊祆祠地窖，亲历盛唐宵禁与法度裂痕。</p>
+        <div class="drum-bar">
+          <button class="drum-chip" id="hearOpen">试听 · 开市鼓三声</button>
+          <button class="drum-chip" id="hearZheng">试听 · 散市钲</button>
+          <button class="drum-chip" id="hearDusk">试听 · 暮鼓沉响</button>
+          <button class="drum-chip" id="hearAlarm">试听 · 三急两缓急警鼓号</button>
+        </div>
+      </div>
+
+      <div class="char-grid">
+        ${Object.values(CHARS).map(c => `
+          <div class="char-card ${c.id}" data-start="${c.id}" role="button" tabindex="0">
+            <div class="char-head">
+              <div class="char-name">${c.name}</div>
+              <div class="char-role">${c.role}</div>
+            </div>
+            <div class="char-soul">${c.soul}</div>
+            <p class="char-desc">${c.desc}</p>
+            <div class="trait-row">
+              ${c.tags.map(t => `<span class="tag ${c.id === "kang" ? "celadon" : "seal"}">${t}</span>`).join("")}
+            </div>
+            <div class="char-cta">
+              <span>以此身入西市</span>
+              <span>→</span>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+
+      <div class="card-subtle" style="margin-top:22px; display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; align-items:center;">
+        <div style="font-size:13px; color:var(--ink-muted); max-width:740px;">
+          <strong style="color:var(--ink); font-family:var(--font-serif);">原型验证三问：</strong>
+          ① 仅凭鼓声、散市钲与昼夜色温能否读懂城市状态？
+          ② 白昼准备是否显著改变了夜晚潜入的风险与路径？
+          ③ 切换裴凛与康延，是否带来肉眼可见的情报与战术质变？
+        </div>
+        <span class="tag ochre">确定性 4 变量状态机</span>
+      </div>
+    `;
+    root.querySelectorAll("[data-start]").forEach(btn => {
+      btn.addEventListener("click", () => startGame(btn.dataset.start));
+      btn.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          startGame(btn.dataset.start);
+        }
+      });
+    });
+    document.getElementById("hearOpen").onclick = () => sfx.openingDrum();
+    document.getElementById("hearZheng").onclick = () => sfx.zheng();
+    document.getElementById("hearDusk").onclick = () => sfx.duskDrum();
+    document.getElementById("hearAlarm").onclick = () => sfx.alarmPattern();
+  }
+
+  const STAGE_ORDER = [
+    { key: "act1", t: "辰巳", name: "踩点与查档" },
+    { key: "act2", t: "午市", name: "开市鼓取证" },
+    { key: "act3", t: "酉末", name: "暮鼓八百声" },
+    { key: "duel", t: "戌时", name: "外室陌刀战" },
+    { key: "choice", t: "戌末", name: "内室抉择" },
+    { key: "ending", t: "五更", name: "晨鼓结算" }
+  ];
+
+  function statusHeaderHTML() {
+    const c = CHARS[state.char];
+    const curIdx = STAGE_ORDER.findIndex(s => s.key === state.stage);
+    const barColor = (k, v) => {
+      if (k === "rep") return v >= 55 ? "var(--celadon)" : "var(--ochre)";
+      return v >= 70 ? "var(--seal)" : v >= 45 ? "var(--ochre)" : "var(--celadon)";
+    };
+    const metricLabels = [
+      ["alert", "警戒", alertWord(state.stats.alert)],
+      ["exposure", "暴露", state.stats.exposure < 40 ? "隐蔽" : state.stats.exposure < 70 ? "可疑" : "露踪"],
+      ["rep", "风评", repWord(state.stats.rep)],
+      ["pressure", "官压", state.stats.pressure < 40 ? "松动" : state.stats.pressure < 70 ? "紧绷" : "高压"]
+    ];
+
+    return `
+      <div class="status-strip">
+        <div class="actor-badge">
+          <div class="actor-avatar ${c.id}">${c.short}</div>
+          <div class="actor-meta">
+            <strong>${c.name}</strong>
+            <span>${c.role}</span>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          ${metricLabels.map(([k, lbl, word]) => `
+            <div class="metric">
+              <div class="metric-top"><span>${lbl} · ${word}</span><b>${state.stats[k]}</b></div>
+              <div class="bar"><i style="width:${state.stats[k]}%; background:${barColor(k, state.stats[k])};"></i></div>
+            </div>
+          `).join("")}
+        </div>
+
+        <button class="icon-btn" id="restartBtn">重开 / 换人</button>
+      </div>
+
+      <div class="inv-row">
+        <span class="inv-label">随身与凭据：</span>
+        ${state.items.map(it => `<span class="tag ${it.includes("银币") || it.includes("文牒") || it.includes("摹本") ? "ochre" : it.includes("暗号") || it.includes("密道") ? "celadon" : ""}">${it}</span>`).join("")}
+      </div>
+
+      <div class="act-stepper">
+        ${STAGE_ORDER.map((s, idx) => `
+          <div class="act-step ${idx < curIdx ? "done" : idx === curIdx ? "current" : ""}">
+            <b>${s.t}</b>
+            <span>${s.name}</span>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function bindHeaderBtns() {
+    const rb = document.getElementById("restartBtn");
+    if (rb) rb.onclick = resetGame;
+  }
+
+  function renderStage() {
+    stopTimers();
+    if (state.stage === "act1") renderAct1();
+    else if (state.stage === "act2") renderAct2();
+    else if (state.stage === "act3") renderAct3();
+    else if (state.stage === "duel") renderDuel();
+    else if (state.stage === "choice") renderChoice();
+    else if (state.stage === "ending") renderEnding();
+  }
+
+  function noteHTML() {
+    return state.lastNote ? `<div class="feedback-banner">${state.lastNote}</div>` : "";
+  }
+
+  /* ---- ACT 1: 辰时至巳时（西市开市前） ---- */
+  function renderAct1() {
+    setPhase("day", "辰巳 · 西市开市前");
+    const isKang = state.char === "kang";
+    const root = document.getElementById("playRoot");
+
+    const choices = isKang ? [
+      {
+        id: "bribe_copy",
+        cls: "special",
+        title: "滑出父亲留下的两枚萨珊银币，摹录篡改底簿",
+        badge: "康延专属 · 证据链满",
+        desc: "两枚边缘磨得发亮的银币滑进录事袖口。他眉眼一舒，让你在前署覆纸以炭条摹录：“香药”被刀刮改作“西域石脂十二瓮”，批注赫然署着西市署丞崔明远。",
+        effect: "得【货验底簿摹本】 · 失银币 · 暴露-6 · 官压+4",
+        run() {
+          removeItem("两枚萨珊银币（父遗）");
+          addItem("货验底簿摹本");
+          state.flags.hasLedger = true;
+          state.flags.spentCoins = true;
+          applyEffects({ exposure: -6, pressure: 4, rep: 5 });
+          state.lawScore += 1;
+          state.lastNote = "<b>已得铁证：</b>「香药 → 西域石脂十二瓮」，签押崔明远。你擦净指尖炭灰，心口却轻了一分——爹留的银钱，终究替活人换到了凭据。";
+          state.log.push("辰巳：忍痛动用父亲遗留的两枚萨珊银币打点录事，摹录西市货验底簿篡改铁证。");
+        }
+      },
+      {
+        id: "strict_copy",
+        cls: "",
+        title: "拒给银钱，只凭公验与《协查关牒》硬查",
+        badge: "守礼留钱",
+        desc: "你双手捧上盖着长安县衙朱记的关牒，不塞一文。录事打官腔拖延半刻，最终只许你匆匆扫了两眼，却记住了你的脸。",
+        effect: "得【货验底簿摘记】 · 银币留存 · 警戒+12 · 官压+10",
+        run() {
+          addItem("货验底簿摘记");
+          state.flags.hasLedger = true;
+          applyEffects({ alert: 12, exposure: 10, pressure: 10 });
+          state.lawScore += 2;
+          state.lastNote = "<b>守礼查档：</b>未花分文保住了父亲遗物，但也惊动了录事；崔明远的人兴许已在留意布政坊萨宝府史。";
+          state.log.push("辰巳：不循人情打点，硬凭《协查关牒》查验底簿，暴露度微升。");
+        }
+      },
+      {
+        id: "night_pass",
+        cls: "",
+        title: "折返布政坊，先请得“急病夜行文牒”",
+        badge: "夜间合法过卡",
+        desc: "你替胡祆祠写就一份“本坊胡商长老突发急疾、延请波斯医僧”的求医事由帖，赶在闭坊前请本坊坊正用印出具夜行文牒。",
+        effect: "得【急病夜行文牒】 · 警戒-6 · 风评+8",
+        run() {
+          addItem("急病夜行文牒");
+          state.flags.hasNightPass = true;
+          applyEffects({ alert: -6, rep: 8 });
+          state.lawScore += 1;
+          state.lastNote = "<b>未雨绸缪：</b>本坊坊正朱印在怀。今夜闭门鼓响后，你竟能坦坦荡荡走坊外大街。";
+          state.log.push("辰巳：提前向布政坊坊正请得急病夜行文牒。");
+        }
+      }
+    ] : [
+      {
+        id: "check_crate",
+        cls: "special",
+        title: "摸进货栈勘验箱体磨损与熟牛油压痕",
+        badge: "裴凛专属 · 军械鉴识",
+        desc: "你蹲在西市货栈暗角，嗅出防锈熟牛油味，摸到箱底四尺长、一尺阔的暗格压痕——那是河西边军装盛重弩的制式木匣。",
+        effect: "得【军械压痕证言】 · 官压+4 · 风评+6",
+        run() {
+          addItem("重弩木匣压痕证言");
+          state.flags.hasCrateClue = true;
+          applyEffects({ pressure: 4, rep: 6, exposure: -4 });
+          state.lastNote = "<b>边军眼力：</b>你在河西摸了十年，闭着眼都认得。这不是香药，也非什么石脂，是往袍泽背后捅刀的边军重弩。";
+          state.log.push("辰巳：于西市货栈辨出装盛边军重弩的熟牛油压痕。");
+        }
+      },
+      {
+        id: "scout_tunnel",
+        cls: "",
+        title: "绕往醴泉坊祆祠后巷，探查废井与排水涵洞",
+        badge: "解锁密道潜入",
+        desc: "你在新砌耳房外墙根下发现细碎的新凿砖灰与石灰末——一处荒废排水涵洞连接着废井旁私凿拓宽的砖石密道。",
+        effect: "得【私凿密道方位】 · 暴露+4 · 警戒-5",
+        run() {
+          addItem("私凿密道方位");
+          state.flags.hasTunnel = true;
+          applyEffects({ exposure: 4, alert: -5 });
+          state.lawScore -= 1;
+          state.lastNote = "<b>踩点有得：</b>你记清了木栅松动处。今夜可直接从涵洞钻至祆祠耳房下方通风井，避开正门金吾卫。";
+          state.log.push("辰巳：探明醴泉坊祆祠后院私凿砖石密道。");
+        }
+      },
+      {
+        id: "buy_window",
+        cls: "",
+        title: "以三百文买通西市西北邸店二楼暗窗",
+        badge: "解锁高空飞索",
+        desc: "西北隅商旅邸店正对东西横街与醴泉坊南墙。掌柜收下三百文开元通宝，替你留了一扇可随时翻出屋脊的暗窗。",
+        effect: "得【邸店二楼暗窗】 · 风评+6 · 警戒-6",
+        run() {
+          addItem("邸店二楼暗窗");
+          state.flags.hasWindow = true;
+          applyEffects({ rep: 6, alert: -6 });
+          state.lastNote = "<b>高处占先：</b>今夜暮鼓落锁后，可自暗窗荡铁钩软索越街上屋脊，风声掩瓦声。";
+          state.log.push("辰巳：买通西市西北隅邸店二楼暗窗作为夜间跃墙跳板。");
+        }
+      }
+    ];
+
+    root.innerHTML = `
+      ${statusHeaderHTML()}
+      <div class="scene-card">
+        <div class="scene-header">
+          <div>
+            <div class="scene-time">第一幕 · 辰时至巳时（《唐六典》西市午时方开市）</div>
+            <h2 class="scene-title">坊内踩点与开市前取证</h2>
+          </div>
+          <div class="sound-cue">声景：风卷浮尘 · 巡街马蹄</div>
+        </div>
+        <div class="prose">
+          ${isKang ? `
+            <p>西市八门紧闭。你整了整深褐缺胯衫，将萨宝府史木牌掖入蹀躞带，沿永安渠石岸快步入东角门。长安县狱里关着安摩诃等十几个粟特商胡，若不先查实西市署经手的货验底簿，日后京兆府推鞫起来，无靠山的胡商就是最容易被抄家顶罪的肥羊。</p>
+            <p>前署库房里飘着陈年桐油与松烟气息。录事耷拉着眼皮瞥见你的公验，正待打官腔推诿。</p>
+          ` : `
+            <p>天宝十三载春风裹着浮尘掠过夯土坊墙。你把唐横刀横搁膝头——国朝律令不禁刀剑私有，白昼佩刃行市本是常事。你厌透了长安城里那副八议、官当护身的做派，却更恨边镇军械从天子脚下暗中流失。</p>
+            <p>离日午开市鼓还有半个时辰，你决定趁人潮未起，先办一件最紧要的事。</p>
+          `}
+        </div>
+        <div class="choices" id="choiceBox">
+          ${choices.map((ch, i) => `
+            <button class="choice-btn ${ch.cls}" data-idx="${i}">
+              <div class="choice-head">
+                <span class="choice-title">${ch.title}</span>
+                <span class="choice-badge">${ch.badge}</span>
+              </div>
+              <div class="choice-desc">${ch.desc}</div>
+              <div class="choice-effect">${ch.effect}</div>
+            </button>
+          `).join("")}
+        </div>
+      </div>
+    `;
+    bindHeaderBtns();
+    root.querySelectorAll("[data-idx]").forEach(b => {
+      b.addEventListener("click", () => {
+        choices[Number(b.dataset.idx)].run();
+        state.stage = "act2";
+        sfx.openingDrum();
+        renderStage();
+      });
+    });
+  }
+
+  /* ---- ACT 2: 午时开市鼓三百声 · 胡姬酒肆 ---- */
+  function renderAct2() {
+    setPhase("day", "午市 · 三百声开市鼓");
+    const isKang = state.char === "kang";
+    const root = document.getElementById("playRoot");
+
+    const choices = isKang ? [
+      {
+        id: "eavesdrop",
+        cls: "special",
+        title: "不动声色轻啜三勒浆，直译邻桌粟特语暗号",
+        badge: "康延专属 · 零风险破译",
+        desc: "两桌粟特脚夫压低嗓音惊惶对话，你听得字字分明：昨夜抬入祆祠后院新砌耳房的十二口木匣里，装的是三领明光铠与六张伏远弩——今夜戌时崔明远亲自验讫，明晨出城！",
+        effect: "得【粟特语暗号：戌时验械】 · 暴露-5 · 警戒-4",
+        run() {
+          addItem("暗号：三领甲·六张弩");
+          state.flags.knowsExact = true;
+          applyEffects({ exposure: -5, alert: -4, rep: 4 });
+          state.lastNote = "<b>死罪坐实：</b>《唐律疏议》私藏甲三领、弩五张即处绞！今夜戌时是唯一截获窗口。";
+          state.log.push("午市：在胡姬酒肆直听粟特语暗语，锁定明光铠三领、伏远弩六张与戌时验械时刻。");
+        }
+      },
+      {
+        id: "steal_stick",
+        cls: "",
+        title: "趁酒肆后巷喧嚷，暗取邻坊街鼓楼的备用鼓槌",
+        badge: "解锁鼓号误导",
+        desc: "你深谙武侯铺私下约定的急警鼓号——「三急两缓，连击七声」。备一柄鼓槌，今夜便能远程调空醴泉坊外半数金吾卫。",
+        effect: "得【窃来的鼓槌】 · 暴露+8 · 警戒-4",
+        run() {
+          addItem("窃来的鼓槌");
+          state.flags.hasDrumStick = true;
+          applyEffects({ exposure: 8, alert: -4 });
+          state.lastNote = "<b>信息战备好：</b>怀揣鼓槌与心底那段「三急两缓」节拍，今夜街鼓楼便是你的调兵台。";
+          state.log.push("午市：暗取备用鼓槌，预备夜间伪造邻坊急警鼓号。");
+        }
+      },
+      {
+        id: "extra_pass",
+        cls: "",
+        title: "趁散市前补办本坊急病夜行文牒（若已有则再通融武侯）",
+        badge: "夜间稳健过坊",
+        desc: "胡商长老“急病”的由头写得滴水不漏。若已办好文牒，则顺势塞给坊正一壶新丰酒，叫他夜里多一句照应。",
+        effect: state.flags.hasNightPass ? "风评+12 · 警戒-10" : "得【急病夜行文牒】 · 警戒-6 · 风评+6",
+        run() {
+          if (!state.flags.hasNightPass) {
+            addItem("急病夜行文牒");
+            state.flags.hasNightPass = true;
+            applyEffects({ alert: -6, rep: 6 });
+            state.lastNote = "<b>文牒到手：</b>今夜即使街面金吾林立，也能凭朱印坦然过坊。";
+            state.log.push("午市：补办布政坊急病夜行文牒。");
+          } else {
+            applyEffects({ rep: 12, alert: -10 });
+            state.lastNote = "<b>人情周全：</b>坊正收下新丰酒，笑着拍了拍胸口。";
+            state.log.push("午市：再向坊正打点人情，降低坊间戒备。");
+          }
+        }
+      }
+    ] : [
+      {
+        id: "shuanglu",
+        cls: "special",
+        title: "替断臂老卒满酒，借博双陆套出祆祠暗桩",
+        badge: "裴凛专属 · 袍泽情分",
+        desc: "你默默把陶壶提起，替老卒斟满三勒浆。木马叩盘噼啪作响，他醉眼一斜，低声漏出一句：“戌时后别凑近醴泉坊南口，姓崔的临时借了十二名金吾卫守门。”",
+        effect: "得【守卫定额情报：12人】 · 风评+12 · 警戒-4",
+        run() {
+          addItem("情报：金吾十二人");
+          state.flags.knowsGuards = true;
+          applyEffects({ rep: 12, alert: -4 });
+          state.lastNote = "<b>袍泽留话：</b>老卒嘴上唱着胡浆醉方休，心里却明白你不该白白送命。";
+          state.log.push("午市：在胡姬酒肆与河西断臂老卒博双陆，套出崔明远临时加调十二名金吾卫。");
+        }
+      },
+      {
+        id: "more_powder",
+        cls: "",
+        title: "在胡商药肆添购火镰火石、鸣镝与加量花椒粉",
+        badge: "战斗大幅占优",
+        desc: "唐代无辣椒，唯有辛辣呛目的花椒胡椒混入石灰。添足火镰与鸣镝，无论外室陌刀校尉还是街口灯笼，都能一招破局。",
+        effect: "得【鸣镝与火镰】 · 战斗破盾增强 · 暴露+4",
+        run() {
+          addItem("鸣镝与火镰");
+          state.flags.hasRiotGear = true;
+          applyEffects({ exposure: 4 });
+          state.lastNote = "<b>器物备齐：</b>鸣镝射断灯笼绳，花椒石灰专克重甲硬汉。";
+          state.log.push("午市：添备鸣镝、火镰火石与加量石灰花椒粉。");
+        }
+      },
+      {
+        id: "prep_tunnel_or_win",
+        cls: "",
+        title: state.flags.hasWindow ? "补探醴泉坊废井排水涵洞与密道" : "三百文补买西市西北邸店二楼暗窗",
+        badge: "双路径保障",
+        desc: state.flags.hasWindow
+          ? "既有高处暗窗，再摸清墙根排水涵洞，今夜进退便多了一条暗路。"
+          : "多留一扇正对横街的暗窗，暮鼓落锁后就不怕正门铁戟拦路。",
+        effect: state.flags.hasWindow ? "得【私凿密道方位】 · 警戒-6" : "得【邸店二楼暗窗】 · 警戒-6",
+        run() {
+          if (state.flags.hasWindow) {
+            addItem("私凿密道方位");
+            state.flags.hasTunnel = true;
+            state.lastNote = "<b>天地双路：</b>高有屋脊飞索，下有废井暗道，醴泉坊防线在你眼里已像筛子。";
+            state.log.push("午市：补探废井与排水涵洞私凿密道。");
+          } else {
+            addItem("邸店二楼暗窗");
+            state.flags.hasWindow = true;
+            state.lastNote = "<b>退路稳了：</b>西北邸店二楼暗窗已留好。";
+            state.log.push("午市：补买西北邸店二楼暗窗。");
+          }
+          applyEffects({ alert: -6, rep: 4 });
+        }
+      }
+    ];
+
+    root.innerHTML = `
+      ${statusHeaderHTML()}
+      ${noteHTML()}
+      <div class="scene-card">
+        <div class="scene-header">
+          <div>
+            <div class="scene-time">第二幕 · 午时至申时（开市鼓三百声 → 散市钲三百声）</div>
+            <h2 class="scene-title">胡姬酒肆 · 人潮与暗语</h2>
+          </div>
+          <div class="sound-cue">声景：琵琶 · 羯鼓 · 筚篥 · 采骰叩盘</div>
+        </div>
+        <div class="prose">
+          <p>咚——咚——咚——三百声开市鼓如春雷炸响，西市八门齐开。炙胡饼的焦香、波斯香药的馥郁、驼队腥膻扑面而来。你拐进西市西北隅一家檐悬羊皮灯笼的胡姬酒肆，要了两碗法出波斯的“三勒浆”。</p>
+          <div class="poem">
+            “曾随大将戍凉州，十载风沙白尽头。<br>
+            莫向朱门说战骨，胡浆满碗醉方休！”
+          </div>
+          <p>旁桌一名断了左臂的退役老卒把采骰重重往双陆木盘上一叩，沙哑嗓音压住了半角喧嚣。日影西斜，散市钲随时会响。</p>
+        </div>
+        <div class="choices">
+          ${choices.map((ch, i) => `
+            <button class="choice-btn ${ch.cls}" data-idx="${i}">
+              <div class="choice-head">
+                <span class="choice-title">${ch.title}</span>
+                <span class="choice-badge">${ch.badge}</span>
+              </div>
+              <div class="choice-desc">${ch.desc}</div>
+              <div class="choice-effect">${ch.effect}</div>
+            </button>
+          `).join("")}
+        </div>
+      </div>
+    `;
+    bindHeaderBtns();
+    root.querySelectorAll("[data-idx]").forEach(b => {
+      b.addEventListener("click", () => {
+        choices[Number(b.dataset.idx)].run();
+        state.stage = "act3";
+        sfx.zheng();
+        setTimeout(() => sfx.duskDrum(), 750);
+        renderStage();
+      });
+    });
+  }
+
+  /* ---- ACT 3: 酉时末 · 暮鼓八百声撤离与潜入路径选择 ---- */
+  function renderAct3() {
+    setPhase("dusk", "酉时末 · 暮鼓八百声");
+    const root = document.getElementById("playRoot");
+    state.duskLeft = 100;
+
+    const routes = [
+      {
+        id: "drum_trick",
+        show: state.flags.hasDrumStick || state.char === "kang",
+        cls: "special",
+        title: "潜入邻坊街鼓楼，敲响「三急两缓、连击七声」",
+        badge: state.flags.hasDrumStick ? "鼓槌在手 · 完美调虎" : "鼓号误导 · 智取",
+        desc: "那是附近几处武侯铺私下约定的急警鼓号。金吾队正变色挥戟：“留四人守南口，余者驰援！”防线瞬间被撕开大口。",
+        effect: state.flags.hasDrumStick ? "警戒-18 · 暴露-8 · 压制外围" : "警戒-8 · 暴露+6",
+        run() {
+          sfx.alarmPattern();
+          state.flags.entry = "drum";
+          if (state.flags.hasDrumStick) {
+            applyEffects({ alert: -18, exposure: -8, rep: 6 });
+            state.lastNote = "<b>鼓号生效：</b>八骑金吾卫奔向邻坊，醴泉坊南口防线空了大半。你借夜色绕过前院侧廊，直抵地窖外门。";
+          } else {
+            applyEffects({ alert: -8, exposure: 6 });
+            state.lastNote = "<b>仓促敲鼓：</b>虽调走了半队守卫，却留了些许破绽。";
+          }
+          state.log.push("酉末：以「三急两缓、连击七声」私约急警鼓号远程调走金吾巡卫。");
+        }
+      },
+      {
+        id: "pass_walk",
+        show: !!state.flags.hasNightPass,
+        cls: "special",
+        title: "持本坊急病夜行文牒，坦坦荡荡穿街入坊",
+        badge: "合法犯夜豁免",
+        desc: "《唐律疏议》犯夜笞二十，唯有公事急速或婚嫁丧病持牒不论罪。守卫聚在灯笼下细审印文时，你已从容步入祆祠侧廊。",
+        effect: "警戒-14 · 暴露-10 · 律法风范",
+        run() {
+          state.flags.entry = "pass";
+          applyEffects({ alert: -14, exposure: -10, rep: 8 });
+          state.lawScore += 1;
+          state.lastNote = "<b>朱印护身：</b>守卫不敢扣拦布政坊坊正用印文牒，你稳稳绕到祆祠后院地窖外门。";
+          state.log.push("酉末：凭本坊坊正急病夜行文牒合法走大街，入醴泉坊祆祠。");
+        }
+      },
+      {
+        id: "roof_rope",
+        show: !!state.flags.hasWindow || state.char === "pei",
+        cls: "special",
+        title: "借邸店暗窗甩铁钩软索，踏屋脊越墙潜入",
+        badge: state.flags.hasWindow ? "暗窗占先 · 幽灵线" : "硬派攀越",
+        desc: "夜风掩住落瓦轻响。你自西市北墙腾跃横街，铁钩扣住祆祠鸱尾倒挂滑下，如夜枭般直落耳房上方。",
+        effect: state.flags.hasWindow ? "暴露-14 · 风评+10（夜魅传说）" : "暴露+8 · 风评+8",
+        run() {
+          state.flags.entry = "roof";
+          if (state.flags.hasWindow) {
+            applyEffects({ exposure: -14, rep: 10, alert: -6 });
+            state.lastNote = "<b>无声越坊：</b>无人察觉屋脊掠过的黑影。街坊隐约传开“夜魅现身”的低语。";
+          } else {
+            applyEffects({ exposure: 8, rep: 8 });
+            state.lastNote = "<b>惊瓦险渡：</b>落地时滚落半片青瓦，好在巡街马蹄遮去了声响。";
+          }
+          state.log.push("酉末：借铁钩软索越过西市北墙与横街，潜入醴泉坊祆祠后院。");
+        }
+      },
+      {
+        id: "tunnel",
+        show: !!state.flags.hasTunnel,
+        cls: "",
+        title: "钻排水涵洞与废井间的私凿砖石密道",
+        badge: "直抵通风井",
+        desc: "掰开松动木栅，顺着祆祠改建时私凿拓宽的砖石密道疾行，头顶即是耳房地窖的通风井。",
+        effect: "暴露-10 · 警戒-10 · 突袭先手",
+        run() {
+          state.flags.entry = "tunnel";
+          state.flags.surpriseAttack = true;
+          applyEffects({ exposure: -10, alert: -10 });
+          state.lastNote = "<b>突袭先手：</b>从通风井骤然坠落，将在外室对决中先破陌刀校尉一格架势！";
+          state.log.push("酉末：走废井私凿密道直抵地窖通风井，抢得突袭先手。");
+        }
+      },
+      {
+        id: "riot",
+        show: true,
+        cls: "danger",
+        title: "鸣镝射断灯笼、引火制造骚乱强行突入",
+        badge: "高风险 · 喧哗破局",
+        desc: "尖啸声划破宵禁夜空，灯笼坠地燃起火墙，金吾卫瞬间大乱。你趁乱硬撞进祆祠后院。",
+        effect: "警戒+26 · 暴露+24 · 官压+14 · 突袭先手",
+        run() {
+          state.flags.entry = "riot";
+          state.flags.surpriseAttack = true;
+          applyEffects({ alert: 26, exposure: 24, pressure: 14 });
+          state.lawScore -= 1;
+          state.lastNote = "<b>火照长街：</b>虽趁乱夺得先手，但整条醴泉坊的金吾卫与街使已朝这边合围！";
+          state.log.push("酉末：制造火场骚乱强突醴泉坊祆祠，坊市警戒剧增。");
+        }
+      }
+    ].filter(r => r.show);
+
+    root.innerHTML = `
+      ${statusHeaderHTML()}
+      ${noteHTML()}
+      <div class="scene-card">
+        <div class="scene-header">
+          <div>
+            <div class="scene-time">第三幕 · 酉时末（90 秒撤离窗口 · 节奏压缩）</div>
+            <h2 class="scene-title">暮鼓八百声 · 坊门落锁</h2>
+          </div>
+          <div class="sound-cue">声景：承天门发鼓 · 绞盘落锁 · 坊内丝竹</div>
+        </div>
+        <div class="prose">
+          <p>日入前七刻，散市钲三百声刚息，承天门楼上第一声暮鼓已沉沉擂下。百坊街鼓次第应和，高耸的坊门在绞盘巨响中缓缓合拢——坊外大道瞬间清空，金吾卫甲士与武侯铺卫士列队执灯巡夜；高墙之内，偶有大宅私宴丝竹越墙飘出。</p>
+          <p>醴泉坊南口，崔明远借关系临时调来的 <strong>十二名金吾巡卫</strong> 正扼守祆祠外围。趁鼓声未绝，择定你的潜入路线。</p>
+        </div>
+
+        <div class="countdown-box">
+          <div class="countdown-top">
+            <span>闭门鼓余韵（压缩演示 · 超时将触发犯夜巡查，警戒 +12）</span>
+            <strong id="duskTimerTxt">18 秒</strong>
+          </div>
+          <div class="countdown-track"><div class="countdown-fill" id="duskFill"></div></div>
+        </div>
+
+        <div class="choices">
+          ${routes.map((r, i) => `
+            <button class="choice-btn ${r.cls}" data-idx="${i}">
+              <div class="choice-head">
+                <span class="choice-title">${r.title}</span>
+                <span class="choice-badge">${r.badge}</span>
+              </div>
+              <div class="choice-desc">${r.desc}</div>
+              <div class="choice-effect">${r.effect}</div>
+            </button>
+          `).join("")}
+        </div>
+      </div>
+    `;
+    bindHeaderBtns();
+
+    const startAt = Date.now();
+    const totalMs = 18000;
+    countdownTimer = setInterval(() => {
+      const elapsed = Date.now() - startAt;
+      const remain = Math.max(0, totalMs - elapsed);
+      const pct = (remain / totalMs) * 100;
+      const fill = document.getElementById("duskFill");
+      const txt = document.getElementById("duskTimerTxt");
+      if (fill) fill.style.width = pct + "%";
+      if (txt) txt.textContent = Math.ceil(remain / 1000) + " 秒";
+      if (remain <= 0) {
+        clearInterval(countdownTimer);
+        countdownTimer = null;
+        applyEffects({ alert: 12, exposure: 8 });
+        state.lastNote = "<b>鼓声将歇：</b>错过了最佳撤离窗口，街口巡卫更加警觉——仍请择路强入。";
+        const bar = document.querySelector(".countdown-top strong");
+        if (bar) bar.textContent = "已落锁 · 巡街起";
+      }
+    }, 150);
+
+    root.querySelectorAll("[data-idx]").forEach(b => {
+      b.addEventListener("click", () => {
+        routes[Number(b.dataset.idx)].run();
+        state.stage = "duel";
+        setPhase("night", "戌时 · 祆祠地窖外室");
+        renderStage();
+      });
+    });
+  }
+
+  /* ---- ACT 4: 外室 Boss 战「陌刀校尉」节奏弹反 ---- */
+  function renderDuel() {
+    setPhase("night", "戌时 · 地窖外室 Boss 战");
+    const isPei = state.char === "pei";
+    const root = document.getElementById("playRoot");
+
+    const duel = {
+      postureBroken: state.flags.surpriseAttack ? 1 : 0,
+      postureNeed: 3,
+      hp: 3,
+      powderLeft: state.items.includes("石灰花椒粉囊") || state.flags.hasRiotGear ? 1 : 0,
+      ropeLeft: state.items.includes("铁钩软索") ? 1 : 0,
+      t: 0,
+      dir: 1,
+      active: false,
+      resolving: false,
+      speed: isPei ? 0.0115 : 0.014,
+      windowMin: isPei ? 0.72 : 0.78,
+      windowMax: 0.98
+    };
+
+    root.innerHTML = `
+      ${statusHeaderHTML()}
+      ${noteHTML()}
+      <div class="scene-card">
+        <div class="scene-header">
+          <div>
+            <div class="scene-time">第四幕 · 戌时（醴泉坊祆祠私人加建地窖）</div>
+            <h2 class="scene-title">外室对决 · 违律私披明光铠的陌刀校尉</h2>
+          </div>
+          <div class="sound-cue">声景：火把噼啪 · 陌刀破风 · 卸力弹反</div>
+        </div>
+        <div class="prose">
+          <p>松脂火把将潮湿石壁映成猩红。十二口敞开的木匣整齐列于两侧——<strong>弩身、弓臂与机括均已装配齐备的伏远弩六张，明光铠三领</strong>，外加几瓮气味浓烈的石脂。西市署丞崔明远尖叫着退入内室烧账，一名铁塔般的退役边军校尉横持重逾数十斤的<strong>陌刀</strong>踏出阴影！</p>
+        </div>
+
+        <div class="duel-arena">
+          <div class="duel-top">
+            <div class="duel-pips">
+              <span>校尉架势击破：</span>
+              ${Array.from({ length: duel.postureNeed }).map((_, i) => `<i class="pip" id="bp${i}"></i>`).join("")}
+            </div>
+            <div class="duel-pips">
+              <span>自身气血：</span>
+              ${Array.from({ length: 3 }).map((_, i) => `<i class="pip hp" id="hp${i}"></i>`).join("")}
+            </div>
+          </div>
+
+          <div class="duel-stage" id="duelStage">
+            <svg width="260" height="170" viewBox="0 0 260 170" aria-hidden="true">
+              <!-- Expanding / Converging timing ring -->
+              <circle cx="130" cy="80" r="62" fill="none" stroke="rgba(240,228,210,0.2)" stroke-width="2" stroke-dasharray="5 4"/>
+              <circle cx="130" cy="80" r="24" fill="rgba(235,154,69,0.12)" stroke="#eb9a45" stroke-width="2"/>
+              <circle id="timingRing" cx="130" cy="80" r="62" fill="none" stroke="#e39a40" stroke-width="4" opacity="0.9"/>
+              <!-- Stylized crossed Tang blade vs Modao -->
+              <line x1="88" y1="122" x2="172" y2="38" stroke="#ece3d1" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="170" y1="118" x2="92" y2="42" stroke="#d94d3f" stroke-width="4.5" stroke-linecap="round" opacity="0.82"/>
+              <circle cx="130" cy="80" r="5" fill="#fff1d6"/>
+            </svg>
+            <div class="duel-telegraph" id="duelText">点击「迎战」起刀，光圈收至金环瞬间按 Space 或点「卸刀弹反」</div>
+          </div>
+
+          <div class="duel-actions">
+            <button class="btn-primary" id="duelStartBtn">起刀迎战</button>
+            <button class="btn-primary" id="parryBtn" disabled>卸刀弹反（Space）</button>
+            <button class="btn-secondary" id="powderBtn" ${duel.powderLeft ? "" : "disabled"}>撒石灰花椒粉（必破 1 格）</button>
+            <button class="btn-secondary" id="ropeBtn" ${duel.ropeLeft ? "" : "disabled"}>铁钩软索扯彭排（必破 1 格）</button>
+          </div>
+        </div>
+      </div>
+    `;
+    bindHeaderBtns();
+
+    function syncPips() {
+      for (let i = 0; i < duel.postureNeed; i++) {
+        const el = document.getElementById("bp" + i);
+        if (el) el.classList.toggle("broken", i < duel.postureBroken);
+      }
+      for (let i = 0; i < 3; i++) {
+        const el = document.getElementById("hp" + i);
+        if (el) el.classList.toggle("lost", i >= duel.hp);
+      }
+      const pBtn = document.getElementById("powderBtn");
+      const rBtn = document.getElementById("ropeBtn");
+      if (pBtn) pBtn.disabled = !duel.powderLeft || duel.resolving;
+      if (rBtn) rBtn.disabled = !duel.ropeLeft || duel.resolving;
+    }
+    syncPips();
+
+    const ring = document.getElementById("timingRing");
+    const msg = document.getElementById("duelText");
+    const stageEl = document.getElementById("duelStage");
+    const parryBtn = document.getElementById("parryBtn");
+    const startBtn = document.getElementById("duelStartBtn");
+
+    function winDuel(methodText) {
+      duel.active = false;
+      duel.resolving = true;
+      if (duelLoop) cancelAnimationFrame(duelLoop);
+      if (duelKeyHandler) { document.removeEventListener("keydown", duelKeyHandler); duelKeyHandler = null; }
+      sfx.parry();
+      setTimeout(() => sfx.hit(), 260);
+      msg.innerHTML = "横刀贯入明光铠腋下狭缝——<strong>收刀震血！</strong>";
+      parryBtn.disabled = true;
+      startBtn.disabled = true;
+      state.lastNote = `<b>外室破局：</b>${methodText} 重甲校尉轰然跪地，内室木门已近在咫尺。`;
+      state.log.push(`戌时：${methodText}`);
+      setTimeout(() => {
+        state.stage = "choice";
+        renderStage();
+      }, 1150);
+    }
+
+    function flash(cls) {
+      stageEl.classList.remove("flash-hit", "flash-miss");
+      void stageEl.offsetWidth;
+      stageEl.classList.add(cls);
+    }
+
+    function stepLoop() {
+      if (!duel.active) return;
+      duel.t += duel.speed * (1 + duel.postureBroken * 0.14);
+      if (duel.t >= 1.08) {
+        // Missed swing!
+        duel.t = 0;
+        duel.hp = Math.max(0, duel.hp - 1);
+        flash("flash-miss");
+        sfx.hit();
+        applyEffects({ alert: 5 });
+        if (duel.hp <= 0) {
+          msg.innerHTML = "陌刀压肩，险死还生！趁校尉刀嵌石柱，你借势滚身撞入内室（暴露/官压上升）。";
+          state.stats.exposure = clamp(state.stats.exposure + 14);
+          state.stats.pressure = clamp(state.stats.pressure + 10);
+          winDuel("负伤硬扛重劈，趁陌刀嵌石滚身夺路破局。");
+          return;
+        } else {
+          msg.innerHTML = "慢了半拍！被陌刀恶风擦中，看清下一记发力！";
+        }
+        syncPips();
+      }
+      const r = 64 - Math.min(1, duel.t) * 40;
+      const inWin = duel.t >= duel.windowMin && duel.t <= duel.windowMax;
+      ring.setAttribute("r", r.toFixed(1));
+      ring.setAttribute("stroke", inWin ? "#fff1d0" : "#e39a40");
+      ring.setAttribute("stroke-width", inWin ? "6" : "3.5");
+      if (inWin && !msg.textContent.includes("此刻")) {
+        msg.innerHTML = "<strong>此刻卸刀！</strong>（按 Space 或点击弹反）";
+      }
+      duelLoop = requestAnimationFrame(stepLoop);
+    }
+
+    function attemptParry() {
+      if (!duel.active || duel.resolving) return;
+      const inWin = duel.t >= duel.windowMin - 0.05 && duel.t <= duel.windowMax + 0.05;
+      if (inWin) {
+        duel.postureBroken++;
+        duel.t = 0;
+        sfx.parry();
+        flash("flash-hit");
+        syncPips();
+        if (duel.postureBroken >= duel.postureNeed) {
+          winDuel("精准卸力弹反三合，直刃贯入铠缝、震血毙敌！");
+        } else {
+          msg.innerHTML = `铛——火星迸溅！陌刀巨力被引偏（已破 ${duel.postureBroken}/${duel.postureNeed}）。`;
+        }
+      } else {
+        duel.t = 0;
+        duel.hp = Math.max(0, duel.hp - 1);
+        sfx.hit();
+        flash("flash-miss");
+        syncPips();
+        if (duel.hp <= 0) {
+          state.stats.exposure = clamp(state.stats.exposure + 12);
+          winDuel("强行格挡遭震飞，趁校尉弃刀换盾反击得手。");
+        } else {
+          msg.innerHTML = "早了半拍，刀背震麻虎口！待光圈贴合内环再卸。";
+        }
+      }
+    }
+
+    function useGadget(type) {
+      if (duel.resolving) return;
+      if (type === "powder" && duel.powderLeft) {
+        duel.powderLeft = 0;
+        duel.postureBroken++;
+        flash("flash-hit");
+        sfx.zheng();
+        msg.innerHTML = "石灰花椒粉雾炸开，校尉双目剧痛门户大开！";
+        syncPips();
+        if (duel.postureBroken >= duel.postureNeed) {
+          winDuel("借石灰花椒粉雾致盲破甲，一击制敌！");
+        }
+      } else if (type === "rope" && duel.ropeLeft) {
+        duel.ropeLeft = 0;
+        duel.postureBroken++;
+        flash("flash-hit");
+        sfx.parry();
+        msg.innerHTML = "铁钩软索扣住彭排木框狠狠一扯，重甲失衡！";
+        syncPips();
+        if (duel.postureBroken >= duel.postureNeed) {
+          winDuel("铁钩软索扯偏彭排，直刃顺护心镜缝隙贯入！");
+        }
+      }
+    }
+
+    function onKey(e) {
+      if (e.code === "Space" && state && state.stage === "duel") {
+        e.preventDefault();
+        if (!duel.active) startDuel();
+        else attemptParry();
+      }
+    }
+    function startDuel() {
+      if (duel.active) return;
+      duel.active = true;
+      startBtn.disabled = true;
+      parryBtn.disabled = false;
+      msg.innerHTML = "校尉肩沉腰发——盯住光圈收敛！";
+      duelLoop = requestAnimationFrame(stepLoop);
+    }
+
+    startBtn.onclick = startDuel;
+    parryBtn.onclick = attemptParry;
+    document.getElementById("powderBtn").onclick = () => useGadget("powder");
+    document.getElementById("ropeBtn").onclick = () => useGadget("rope");
+    duelKeyHandler = onKey;
+    document.addEventListener("keydown", onKey);
+  }
+
+  /* ---- ACT 5: 内室终局抉择 ---- */
+  function renderChoice() {
+    setPhase("night", "戌末 · 地窖内室对峙");
+    const isKang = state.char === "kang";
+    const root = document.getElementById("playRoot");
+
+    root.innerHTML = `
+      ${statusHeaderHTML()}
+      ${noteHTML()}
+      <div class="scene-card">
+        <div class="scene-header">
+          <div>
+            <div class="scene-time">第五幕 · 终局对峙（无辜商胡 × 谋逆死罪 × 权贵阴影）</div>
+            <h2 class="scene-title">火盆前的西市署丞 · 崔明远</h2>
+          </div>
+          <div class="sound-cue">声景：账册焦烟 · 石脂辛气 · 远鼓将动</div>
+        </div>
+        <div class="prose">
+          <p>一脚踹开内室包铁木门，正八品上的西市署丞崔明远正疯狂将私账往火盆里猛塞。刀锋抵住咽喉，他瞥见一旁敞开的石脂瓮，忽而嘶声狂笑：</p>
+          <blockquote>
+            “杀我！踢翻石脂瓮一把火烧作白地，谁人知晓这批军械从何而来？尔等若敢将我执送京兆府，不出三日，杨右相府中随便一句话，便能把你们两个末流小吏碾作齑粉，连县狱里那群粟特胡商也休想留得全尸！”
+          </blockquote>
+          <p>${isKang
+            ? "你死死攥着从火盆边缘抢出的半本密函残页——离了衙门这张白纸黑字的案卷与朱印，布政坊几百户胡商明天谁都能踹门抄家！"
+            : "指节泛白。按河西游奕的法子，一刀了账、焚成白地，最利落也最见不得光；可一旁的康延正哑着嗓子盯着你握刀的手腕。"}</p>
+        </div>
+
+        <div class="choices">
+          <button class="choice-btn special" id="chooseLaw">
+            <div class="choice-head">
+              <span class="choice-title">抉择 A ·【循法 · 立凭护民】</span>
+              <span class="choice-badge">康延之魂 · 正篇路线</span>
+            </div>
+            <div class="choice-desc">抢下私账与篡改底簿，封存明光铠三领、伏远弩六张的谋逆重罪，反剪缚住崔明远押送京兆府推鞫！唯有白纸黑字的案卷与朱印，才能保住长安县狱里的粟特商胡，借谋逆死罪卡死右相府明面捞人的退路。</div>
+            <div class="choice-effect">风评+18 · 官压+16 · 警戒+10 · 保全安摩诃等商胡</div>
+          </button>
+
+          <button class="choice-btn danger" id="chooseBlade">
+            <div class="choice-head">
+              <span class="choice-title">抉择 B ·【行权 · 暗刃断根】</span>
+              <span class="choice-badge">裴凛之魂 · 暗刃路线</span>
+            </div>
+            <div class="choice-desc">不信八议官当之下的衙门公堂。一刀手刃崔明远，踢翻石脂瓮借火焚毁六张伏远弩与三领明光铠，彻底断绝这批边镇军械！但火案只留黑灰，县狱商胡失了洗冤铁证，西市与醴泉坊将陷入严打戒严。</div>
+            <div class="choice-effect">警戒+24 · 暴露+14 · 官压-8 · 解锁更狠暗器 · 商胡蒙冤风险</div>
+          </button>
+        </div>
+      </div>
+    `;
+    bindHeaderBtns();
+
+    document.getElementById("chooseLaw").onclick = () => {
+      state.flags.ending = "law";
+      state.lawScore += 3;
+      applyEffects({ rep: 18, pressure: 16, alert: 10 });
+      state.log.push("终局抉择：【循法·立凭护民】留活口押解崔明远，封存甲三领、弩六张送京兆府推鞫。");
+      state.stage = "ending";
+      sfx.dawnDrum();
+      renderStage();
+    };
+    document.getElementById("chooseBlade").onclick = () => {
+      state.flags.ending = "blade";
+      state.lawScore -= 3;
+      applyEffects({ alert: 24, exposure: 14, pressure: -8, rep: -10 });
+      state.log.push("终局抉择：【行权·暗刃断根】手刃崔明远，踢翻石脂瓮焚毁军械。");
+      state.stage = "ending";
+      sfx.hit();
+      setTimeout(() => sfx.dawnDrum(), 450);
+      renderStage();
+    };
+  }
+
+  /* ---- ENDING: 五更二点 · 晨鼓三千声后果结算 ---- */
+  function renderEnding() {
+    setPhase("dawn", "五更二点 · 晨鼓三千声");
+    const isLaw = state.flags.ending === "law";
+    const isKang = state.char === "kang";
+    const root = document.getElementById("playRoot");
+
+    const title = isLaw
+      ? (isKang ? "朱印不弯" : "刀收鞘中")
+      : (isKang ? "泥印成灰" : "夜魅断刃");
+
+    const subtitle = isLaw
+      ? "晨鼓震散宵禁：崔明远入京兆府狱，安摩诃等商胡得保性命；而暗处一双眼睛，也悄悄记下了你的名字。"
+      : "火光吞没地窖：谋逆军械化作黑灰，却令西市与醴泉坊陷入数日戒严；县狱里的商胡，再难等来一张清白凭据。";
+
+    const nextHook = "无论何种抉择，密函残页末尾皆指向同一处——真正的大宗私铸军械，已顺着漕运发往 <strong>东京洛阳含嘉仓</strong>。天宝十三载的秋雨，也将在七月如期而至。";
+
+    root.innerHTML = `
+      ${statusHeaderHTML()}
+      <div class="scene-card">
+        <div class="ending-banner">
+          <div>
+            <div class="scene-time">五更二点 · 晨鼓三千声 · 结案手札</div>
+            <div class="ending-title">${title}</div>
+            <div style="color:var(--ink-muted); font-size:14.5px; max-width:640px;">${subtitle}</div>
+          </div>
+          <div class="seal-stamp seal-lg" style="border-color:${isLaw ? "var(--celadon)" : "var(--seal)"}; color:${isLaw ? "var(--celadon)" : "var(--seal)"}; background:${isLaw ? "var(--celadon-soft)" : "var(--seal-soft)"};">
+            ${isLaw ? "循法" : "行权"}
+          </div>
+        </div>
+
+        <div class="prose">
+          <p>${nextHook}</p>
+        </div>
+
+        <div class="card-subtle" style="margin-top:16px;">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; align-items:center;">
+            <strong style="font-family:var(--font-serif); font-size:15px;">本局四变量确定性状态跃迁记录</strong>
+            <span class="tag ${isLaw ? "celadon" : "seal"}">倾向：${isLaw ? "法度（+" + state.lawScore + "）" : "暗刃（" + state.lawScore + "）"}</span>
+          </div>
+          <ol class="log-list">
+            ${state.log.map(line => `<li>${line}</li>`).join("")}
+          </ol>
+        </div>
+
+        <div class="choices" style="margin-top:20px;">
+          <button class="btn-primary" id="switchCharBtn">换【${isKang ? "裴凛" : "康延"}】视角二周目</button>
+          <button class="btn-secondary" id="replaySameBtn">同角色重玩另一抉择</button>
+          <button class="btn-secondary" id="jumpAtlasBtn">前往「两京一关 · 时序图鉴」看后续 →</button>
+        </div>
+      </div>
+    `;
+    bindHeaderBtns();
+    document.getElementById("switchCharBtn").onclick = () => startGame(isKang ? "pei" : "kang");
+    document.getElementById("replaySameBtn").onclick = () => startGame(state.char);
+    document.getElementById("jumpAtlasBtn").onclick = () => {
+      document.querySelector('[data-tab="atlas"]').click();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+  }
+
+  /* =========================================================
+     4. ATLAS, TIMELINE, BALLADS & ROSTER DATA
+  ========================================================= */
+  const MAP_NODES = {
+    xishi: {
+      title: "西市 · 醴泉坊 · 布政坊",
+      era: "天宝十三载春 · 《西市失货案》",
+      tags: ["第一幕核心", "可玩切片", "午市开市"],
+      body: "午时击鼓三百声开市，日入前七刻击钲三百声散市。布政坊胡祆祠设萨宝府史直舍，永安渠经西市东侧北流；西市北邻醴泉坊祆祠地窖内藏伏远弩六张与明光铠三领。",
+      mech: "白天在胡姬酒肆取证、西市署查档；暮鼓八百声后越坊墙或借废井私凿密道潜入。"
+    },
+    yongxing: {
+      title: "永兴坊 · 龙首渠",
+      era: "天宝十三载秋 · 《六十日秋霖》",
+      tags: ["暴雨潜行", "《资治通鉴》史锚"],
+      body: "关中霖雨六十余日，夯土坊墙泡软坍塌，米价暴贵。杨国忠却备下十几株「好禾」献称「雨不害稼」。康延与裴凛借坍墙放出受潮生霉陈粮，令权贵打落牙齿往肚里咽。",
+      mech: "雨声完全掩盖瓦声、浇灭火油，水洼反光侦测提灯武侯。"
+    },
+    pingkang: {
+      title: "平康坊灯树 · 北侧冷僻石桥",
+      era: "天宝十四载正月十五 · 《上元灯海》",
+      tags: ["金吾弛禁三夜", "全系列动作高光"],
+      body: "常制唯一三日无宵禁。平康坊灯树彩幔内外生死对照——一布之隔百戏喝彩，暗影里裴凛钉穿曳落河赤面乐工手掌、截下火漆素绢。康延法度信仰彻底动摇，决定十七夜前东出春明门。",
+      mech: "社交调查＋精准刺杀章（刻意不做毁城灾难主线）。"
+    },
+    dayanta: {
+      title: "慈恩寺大雁塔",
+      era: "天宝十五载（756）六月 · 终章尾声",
+      tags: ["登高制图", "终局回望"],
+      body: "东京陷落后主角沿“东京—陕州—潼关”个人动线于 756 年春西返长安。六月潼关告急烽火东来时，从塔内登上大雁塔顶，回望亲手守护或撕裂的长安百坊。",
+      mech: "按唐制塔内登顶（外墙攀爬注明为玩法演绎，外观不照搬明代包砖）。"
+    },
+    tongguan: {
+      title: "潼关险隘",
+      era: "天宝十四载正月十七 · 《潼关过所》",
+      tags: ["关津勘验", "河西旧友重逢"],
+      body: "两京过渡走廊。过所主要在关津守捉勘验。康延识破脚夫沙利被刮改的过所与双齿蜡痕；裴凛认出分装弩机木匣与十年前河西同营的罗七——一纸副录与手下留情，道尽刀与纸的两难。",
+      mech: "苍凉胡笳声景、过所真伪勘验、押运截杀转场。"
+    },
+    shanzhou: {
+      title: "陕州码头 · 三门峡",
+      era: "天宝十四载正月 · 漕运换陆节点",
+      tags: ["水陆转运", "司农火漆印"],
+      body: "河船过不了三门峡，货须在陕州改换陆车东行。康延于夜宿码头时在车辕内侧发现残缺“司农”火漆印与东都漕运编号，彻底坐实下一站——东京洛阳含嘉仓。",
+      mech: "连接陕州与洛阳的暗线伏笔节点。"
+    },
+    hanjiacang: {
+      title: "含嘉仓 · 漕渠码头",
+      era: "天宝十四载 · 第二幕核心规划",
+      tags: ["水战潜行", "灾后修缮余波"],
+      body: "大宗私铸军械与漕粮的真正汇集地。此时 754 年秋霖已停，洛阳呈现瀍洛暴涨漂没十九坊后的修缮木架与高水位洪痕。",
+      mech: "暗舟撑篙、水下借苇管潜泳、火攻漕船。"
+    },
+    qianyuan: {
+      title: "乾元殿（明堂旧址）· 天堂遗址 · 应天门",
+      era: "天宝十四载冬 · 终极立体箱庭规划",
+      tags: ["新旧并置", "历史状态审慎对齐"],
+      body: "明堂已于 739 年拆去上层改建乾元殿，天堂 695 年遭火患。因此终局放弃“百米巨构”，审慎定位于“乾元殿＋天堂历史遗址区域＋应天门”的新旧并置立体箱庭。",
+      mech: "安禄山十一月起兵、十二月东京陷落前夜的高压终局。"
+    }
+  };
+
+  function renderMapInfo(id) {
+    const d = MAP_NODES[id];
+    document.querySelectorAll(".map-node").forEach(n => n.classList.toggle("selected", n.dataset.node === id));
+    document.getElementById("mapInspector").innerHTML = `
+      <div class="scene-time">${d.era}</div>
+      <h3 style="font-family:var(--font-serif); font-size:22px; margin:0;">${d.title}</h3>
+      <div class="trait-row">${d.tags.map(t => `<span class="tag ochre">${t}</span>`).join("")}</div>
+      <p style="font-size:14px; color:var(--ink-muted); margin:4px 0;">${d.body}</p>
+      <div class="card-subtle" style="margin-top:auto; font-size:13px;">
+        <strong style="font-family:var(--font-serif); color:var(--celadon);">玩法与机制：</strong>${d.mech}
+      </div>
+    `;
+  }
+  document.querySelectorAll(".map-node").forEach(n => {
+    n.addEventListener("click", () => renderMapInfo(n.dataset.node));
+  });
+  renderMapInfo("xishi");
+
+  const TIMELINE = [
+    { cls: "", date: "前传 · 裴凛", title: "《刀痕入长安》", body: "河西游奕十年、灰鹅与曹七、被锉浅的弩机槽、以疾放还后进长安做不良，第一件差事是抓吃榜文的逃骡子。" },
+    { cls: "", date: "前传 · 康延", title: "《朱印以下》", body: "鞋底藏两枚父亲留的萨珊银币。少年时在渭水渡口替脚夫沙利洗清红绢冤屈，终入布政坊萨宝府史直舍。" },
+    { cls: "main", date: "754 春 · 第一篇", title: "《西市失货案》", body: "勘定版＋文学版双并行。查实底簿刮改、夜袭醴泉坊祆祠地窖，坐实甲三领、伏远弩六张的谋逆死罪。" },
+    { cls: "main", date: "754 八月 · 第二篇", title: "《天长节宴》", body: "借帖子与名册留后路，周旋于右相府管事梁秉之间，从郑县田歌与高庄头闲谈中捕捉“好禾”线索。" },
+    { cls: "main", date: "754 秋 · 第三篇", title: "《六十日秋霖》", body: "锚定《资治通鉴》关中霖雨与献好禾。借坍墙放出霉粮，踩碎御前嘉禾，护住军械铁证。" },
+    { cls: "main", date: "755 正月 · 第四篇", title: "《上元灯海》", body: "平康坊灯树彩幔后截杀曳落河信使，素绢露出「十七夜复鼓后暗除之」，双主角决心东出。" },
+    { cls: "main", date: "755 正月十七 · 第五篇", title: "《潼关过所》", body: "关津验牒、重逢沙利与罗七，陕州码头车辕「司农」火漆印正式指向东京含嘉仓。" },
+    { cls: "future", date: "755 春—756 六月 · 规划", title: "东京水城 · 大雁塔尾声", body: "瀍洛水患修缮余波、含嘉仓漕运、乾元殿终局；756 春个人西返，六月登大雁塔回望长安。" }
+  ];
+  document.getElementById("timelineGrid").innerHTML = TIMELINE.map(t => `
+    <div class="tl-card ${t.cls}">
+      <div class="tl-date">${t.date}</div>
+      <div class="tl-title">${t.title}</div>
+      <p class="tl-body">${t.body}</p>
+    </div>
+  `).join("");
+
+  const BALLADS = [
+    { src: "《西市失货案》· 边军酒徒小绝句", verse: "曾随大将戍凉州，十载风沙白尽头。\n莫向朱门说战骨，胡浆满碗醉方休！", note: "断臂退役老卒在胡姬酒肆唱起，裴凛默默替他满酒。" },
+    { src: "《天长节宴》· 郑县车水田歌", verse: "木轮一转，水上高田——慢些，慢些，莫漫过埂。\n禾尖低了，雨脚还长——慢些，慢些，莫折了穗。", note: "拍板如雨落檐瓦，唱到“雨脚还长”时高庄头停杯遮脸。" },
+    { src: "《六十日秋霖》· 坊间谣词", verse: "秋雨连两月，坊墙塌作泥。\n灶冷无烟火，犹报好禾齐。", note: "永兴坊破席底下的饥童随滴水节拍念叨，家丁举棍相胁。" },
+    { src: "《上元灯海》· 桥头灯诗", verse: "满城歌吹沸，独此一桥幽。\n莫问春风意，灯残水自流。", note: "素绢方灯上草草墨题二十字，映照两位被写入杀单的小吏。" },
+    { src: "《潼关过所》· 陕州老船工小调", verse: "西来一篙过关山，东去千车不问还。\n若问仓门何处在，洛水灯低照夜船。", note: "河水绕三门峡奔去，小调恰好引出「含嘉仓」三字。" }
+  ];
+  document.getElementById("balladGrid").innerHTML = BALLADS.map(b => `
+    <div class="ballad-card">
+      <div class="tl-date">${b.src}</div>
+      <div class="ballad-verse">${b.verse}</div>
+      <div class="ballad-meta">${b.note}</div>
+    </div>
+  `).join("");
+
+  const ROSTER = [
+    { name: "裴凛", tag: "主角甲", desc: "河西游奕出身，长安县不良。刀硬嘴硬，认“值不值得交命”，不信八议官当下的公堂。" },
+    { name: "康延", tag: "主角乙", desc: "胡汉混血萨宝府史。钱可给、话可软，但货单不能假、活人不能冤死；离了朱印活不下去。" },
+    { name: "曹七", tag: "前传导师", desc: "河西营老兵，话少、惦记耳朵不好的儿子，半途病死凉州客舍，留半封未写完的家书。" },
+    { name: "沙利", tag: "贯穿配角", desc: "粟特脚夫。童年渭水红绢案中被康延所救，十余年后又在潼关因十二口木匣重逢。" },
+    { name: "罗七", tag: "旧袍泽", desc: "河西同营汉子，灾荒讨饭帮人运送分装弩机散件。裴凛拧腕夺刀留了他一命。" },
+    { name: "崔明远", tag: "西市署丞", desc: "正八品上，勾结边镇刮改西市货验底簿，在醴泉坊祆祠私人加建地窖藏甲弩。" },
+    { name: "梁秉", tag: "右相府管事", desc: "无官身却令席间官员起身让座；不必有刀，只需盯着来客名册和十几株“好禾”。" },
+    { name: "安摩诃", tag: "商胡首领", desc: "安西入京粟特商队首领，遭栽赃执送长安县狱，正面立体的受害者群像核心。" }
+  ];
+  document.getElementById("rosterGrid").innerHTML = ROSTER.map(r => `
+    <div class="roster-card">
+      <h4><span>${r.name}</span><span class="tag">${r.tag}</span></h4>
+      <p>${r.desc}</p>
+    </div>
+  `).join("");
+
+  /* =========================================================
+     5. AUDIT TABLE DATA
+  ========================================================= */
+  const AUDIT = [
+    ["街鼓开闭与鼓号劫持", "已核 + 演绎", "晨鼓三千下、暮鼓八百声、武侯铺与左右街使为已核通说（《新唐书·百官志四上》）。", "90 秒动态撤离窗口与「三急两缓、连击七声」调兵鼓号为原创玩法演绎。"],
+    ["西市开市 / 散市钲", "已核通说", "《唐六典》两京诸市署：日午击鼓三百声开市，日入前七刻击钲三百声散市。", "Demo 严格排布为辰巳坊内踩点、午市进市取证、散市钲预警。"],
+    ["唐律私藏甲弩绞刑", "已核通说", "《唐律疏议·擅兴律》：私甲一领或弩三张流二千里；甲三领或弩五张处绞。", "地窖设定为「装配齐备的伏远弩六张 + 明光铠三领」，严格踩中法定死罪线。"],
+    ["公验 / 过所 / 鱼符分层", "已核通说", "过所主在关津守捉勘验；公验仅验身份；随身鱼符与宫门门禁勘合符契须分离。", "康延查西市署底簿须额外持协查文书或录事通融；皇城细则待《唐六典》复核。"],
+    ["去《长安十二时辰》化", "已重做", "删去靖安司、望楼灯语、不良井、安西老兵、一昼夜限时。", "改为京兆府/长安县尉、街鼓误导、废井暗窦、河西游奕、三日循环切片。"],
+    ["石脂 / 西域火油", "待核原书", "「石脂水」见于唐代文献，但缺 754 年长安商队标准货名与军用燃烧剂直接实证。", "正文统一收紧作「石脂」，投掷火线陷阱明牌为玩法演绎。"],
+    ["东京天堂遗址与水灾", "已核 + 待核", "739 年明堂改乾元殿、695 年天堂火患、754 年秋瀍洛暴涨漂没十九坊均已核。", "755 年洛阳不写持续暴雨，只呈灾后洪痕与修缮木架；残垣细节待考古报告复核。"]
+  ];
+  document.getElementById("auditBody").innerHTML = AUDIT.map(([k, st, base, bound]) => {
+    const cls = st.includes("待核") ? "ochre" : st.includes("重做") ? "seal" : "celadon";
+    return `
+      <tr>
+        <td><strong style="font-family:var(--font-serif);">${k}</strong></td>
+        <td><span class="tag ${cls}">${st}</span></td>
+        <td style="color:var(--ink-muted);">${base}</td>
+        <td style="color:var(--ink-muted);">${bound}</td>
+      </tr>
+    `;
+  }).join("");
+
+  // Boot Playable Slice Intro
+  renderIntro();
+})();
+</script>
+</body>
+</html>
