@@ -4,6 +4,8 @@
 
 **Narrative & Systems Design Portfolio · 天宝十三载—十五载（754–756）**
 
+**在线试玩切片与盛唐图鉴：** https://yansuan0713.github.io/two-capitals-evening-drum/
+
 ---
 
 ## 核心立意（The Pitch）
